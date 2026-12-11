@@ -7,6 +7,9 @@
       "dest": "https://campusmart-p3it.onrender.com/api/$1"
     },
     {
+      "handle": "filesystem"
+    },
+    {
       "src": "/(.*)",
       "dest": "/index.html"
     }
