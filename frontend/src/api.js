@@ -3,6 +3,13 @@ import Cookies from 'js-cookie'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
+const PUBLIC_ENDPOINTS = new Set([
+  '/token/',
+  '/users/register/',
+  '/users/forgot-password/question/',
+  '/users/forgot-password/reset/',
+])
+
 // Save access and refresh tokens in cookies
 export function saveToken(access, refresh) {
   Cookies.set('access_token', access, { expires: 1 })
@@ -82,6 +89,8 @@ export async function logoutUser() {
 
 // Centralized API request helper
 export async function apiFetch(endpoint, options = {}) {
+  const isPublicEndpoint = PUBLIC_ENDPOINTS.has(endpoint.split('?')[0])
+
   const makeRequest = (token) => {
     const headers = {
       'Content-Type': 'application/json',
@@ -98,11 +107,12 @@ export async function apiFetch(endpoint, options = {}) {
     })
   }
 
-  let response = await makeRequest(getToken())
+  let response = await makeRequest(isPublicEndpoint ? null : getToken())
 
   // Refresh expired access token and retry once
   if (
     response.status === 401 &&
+    !isPublicEndpoint &&
     !endpoint.includes('/token/') &&
     getToken()
   ) {
