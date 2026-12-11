@@ -1,4 +1,5 @@
 
+import campusmartLogo from '../../campusmart-logo.png'
 import { useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiFetch, saveToken } from '../api'
@@ -94,7 +95,7 @@ function Login() {
         <section className="campus-login-intro">
           <Link to="/" className="campus-login-brand">
             <span className="campus-login-logo">
-              <img src="/campusmart-logo.png" alt="CampusMart" />
+              <img src={campusmartLogo} alt="CampusMart" />
             </span>
           </Link>
 
@@ -152,7 +153,7 @@ function Login() {
         <section className="campus-login-card">
           <div className="login-card-top">
             <div className="login-card-logo">
-              <img src="/campusmart-logo.png" alt="CampusMart" />
+              <img src={campusmartLogo} alt="CampusMart" />
             </div>
             <p className="login-card-brand-name">CampusMart</p>
             <p className="login-card-tag">CAMPUSMART ACCOUNT</p>

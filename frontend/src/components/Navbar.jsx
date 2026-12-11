@@ -1,4 +1,5 @@
 
+import campusmartLogo from '../../campusmart-logo.png'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { getToken, logoutUser } from '../api'
 import './Navbar.css'
@@ -56,7 +57,7 @@ function Navbar() {
     <header className="home-navbar">
       <Link to="/" className="home-brand">
         <img
-          src="/campusmart-logo.png"
+          src={campusmartLogo}
           alt="CampusMart"
           className="navbar-logo"
         />

@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { apiFetch } from '../api'
 import '../App.css'
 import './Register.css'
+import campusmartLogo from '../../campusmart-logo.png'
 
 const securityQuestions = [
   'What was your childhood nickname?',
@@ -60,7 +61,7 @@ function Register() {
         <section className="register-intro">
           <Link to="/" className="register-brand">
             <img
-              src="/campusmart-logo.png"
+              src={campusmartLogo}
               alt="CampusMart"
               className="register-brand-image"
             />
@@ -120,7 +121,7 @@ function Register() {
           <div className="register-card">
             <div className="register-card-top">
               <img
-                src="/campusmart-logo.png"
+                src={campusmartLogo}
                 alt="CampusMart"
                 className="register-card-logo-image"
               />
