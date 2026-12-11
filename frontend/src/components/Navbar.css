@@ -1,0 +1,180 @@
+
+.home-navbar {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94%, 1380px);
+  min-height: 76px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  z-index: 1000;
+  border: 1px solid rgba(255,255,255,0.65);
+  border-radius: 22px;
+  background: rgba(250,253,247,0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 35px rgba(25,75,52,0.10);
+}
+
+.home-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.navbar-logo {
+  display: block;
+  width: 190px;
+  height: 54px;
+  object-fit: contain;
+}
+
+.home-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  flex: 1;
+}
+
+.home-nav-links a {
+  color: #52675a;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: 0.25s ease;
+}
+
+.home-nav-links a:hover,
+.home-nav-links a.home-nav-active {
+  color: #174b36;
+  transform: translateY(-2px);
+}
+
+.home-nav-links a.home-nav-active {
+  font-weight: 800;
+}
+
+.home-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.home-nav-login,
+.home-nav-register,
+.home-nav-sell {
+  min-height: 42px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.home-nav-login {
+  color: #174b36;
+  background: #edf5eb;
+  border: 1px solid #d9e9d7;
+}
+
+.home-nav-register,
+.home-nav-sell {
+  color: white;
+  background: linear-gradient(135deg,#174b36,#28734f);
+  border: 1px solid transparent;
+  box-shadow: 0 5px 14px rgba(23,75,54,0.16);
+}
+
+.home-nav-login:hover,
+.home-nav-register:hover,
+.home-nav-sell:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(23,75,54,0.18);
+}
+
+@media (max-width: 1100px) {
+  .home-navbar {
+    gap: 12px;
+    padding: 10px 16px;
+  }
+
+  .navbar-logo {
+    width: 155px;
+  }
+
+  .home-nav-links {
+    gap: 12px;
+  }
+
+  .home-nav-links a {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 800px) {
+  .home-navbar {
+    min-height: 66px;
+    top: 10px;
+    padding: 8px 12px;
+  }
+
+  .navbar-logo {
+    width: 145px;
+    height: 46px;
+  }
+
+  .home-nav-links {
+    display: none;
+  }
+
+  .home-nav-actions {
+    margin-left: auto;
+  }
+
+  .home-nav-login,
+  .home-nav-register,
+  .home-nav-sell {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}
+/* Full width navbar override */
+.home-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    min-height: 82px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    z-index: 1000;
+  
+    /* New cream + green theme */
+    border: none;
+    border-radius: 0;
+    background: rgba(255, 248, 239, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 8px 28px rgba(25, 75, 52, 0.10);
+  }
