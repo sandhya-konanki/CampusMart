@@ -1,12 +1,14 @@
 {
-    "rewrites": [
-        {
-            "source": "/api/:path*",
-            "destination": "https://campusmart-p3it.onrender.com/api/:path*"
-        },
-        {
-            "source": "/(.*)",
-            "destination": "/index.html"
-        }
-    ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "https://campusmart-p3it.onrender.com/api/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
 }
