@@ -1221,3 +1221,168 @@
     font-size: 55px;
   }
 }
+
+.dashboard-sidebar {
+  width: 260px;
+  padding: 18px 14px 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, #173f35 0%, #102e28 100%);
+  box-shadow: 10px 0 30px rgba(13, 39, 32, 0.12);
+}
+
+.dashboard-main {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+}
+
+.dashboard-brand {
+  gap: 12px;
+  margin: 0 5px 18px;
+  font-size: 19px;
+  letter-spacing: -0.3px;
+}
+
+.dashboard-brand-icon {
+  background: linear-gradient(135deg, #f3a978, #e58a55);
+  box-shadow: 0 7px 16px rgba(229, 138, 85, 0.25);
+}
+
+.dashboard-nav-label {
+  margin: 12px 10px 6px;
+  color: #9ab6a8;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.dashboard-nav {
+  gap: 4px;
+}
+
+.dashboard-nav a {
+  min-height: 38px;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #cbd9d2;
+  font-size: 12px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dashboard-nav a span {
+  display: grid;
+  flex: 0 0 22px;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f0b188;
+  font-size: 16px;
+}
+
+.dashboard-nav a:hover {
+  transform: translateX(2px);
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+
+.dashboard-nav a.active {
+  transform: none;
+  border-color: rgba(229, 138, 85, 0.24);
+  background: rgba(229, 138, 85, 0.14);
+  box-shadow: inset 3px 0 0 #e58a55;
+  color: #ffc296;
+}
+
+.dashboard-nav a.active span {
+  background: rgba(229, 138, 85, 0.2);
+  color: #ffc296;
+}
+
+.dashboard-nav a:focus-visible,
+.dashboard-sidebar-bottom a:focus-visible,
+.dashboard-sidebar-bottom button:focus-visible {
+  outline: 2px solid #ffc296;
+  outline-offset: 3px;
+}
+
+.dashboard-sidebar-bottom {
+  padding: 11px 12px;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.sidebar-campus-icon {
+  margin-bottom: 4px;
+  font-size: 21px;
+}
+
+.dashboard-sidebar-bottom strong {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.dashboard-sidebar-bottom small {
+  margin-top: 2px;
+}
+
+.dashboard-sidebar-bottom a {
+  margin-top: 8px;
+  color: #ffc296;
+}
+
+.dashboard-sidebar-bottom button {
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px 10px;
+  color: #f3e7dd;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dashboard-sidebar-bottom button:hover {
+  border-color: rgba(255, 183, 131, 0.65);
+  background: rgba(229, 138, 85, 0.12);
+}
+
+@media (max-width: 1100px) {
+  .dashboard-sidebar {
+    width: 220px;
+  }
+
+  .dashboard-main {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+  }
+}
+
+@media (max-width: 760px) {
+  .seller-dashboard-page {
+    display: block;
+    overflow: visible;
+  }
+
+  .dashboard-sidebar {
+    position: relative;
+    top: auto;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 18px 16px;
+    border-right: 0;
+    box-shadow: 0 8px 24px rgba(13, 39, 32, 0.12);
+  }
+
+  .dashboard-main {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .dashboard-brand {
+    margin-bottom: 18px;
+  }
+}
