@@ -1,6 +1,6 @@
 
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import './App.css'
 
 import Navbar from './components/Navbar'
@@ -21,6 +21,9 @@ import EditProduct from './pages/EditProduct'
 import MyListings from './pages/MyListings'
 import SellerOrders from './pages/SellerOrders'
 import Profile from './pages/Profile'
+import Offers from './pages/Offers'
+import Collections from './pages/Collections'
+import Notifications from './pages/Notifications'
 
 function AppRoutes() {
   const location = useLocation()
@@ -30,7 +33,7 @@ function AppRoutes() {
     '/register',
     '/forgot-password',
     '/profile',
-  ].includes(location.pathname)
+  ].includes(location.pathname) || location.pathname === '/seller/dashboard'
 
   return (
     <>
@@ -58,6 +61,10 @@ function AppRoutes() {
         <Route path="/seller/orders" element={<SellerOrders />} />
 
         <Route path="/profile" element={<Profile />} />
+        <Route path="/offers" element={<Offers />} />
+        <Route path="/wishlist" element={<Collections />} />
+        <Route path="/recently-viewed" element={<Collections />} />
+        <Route path="/notifications" element={<Notifications />} />
       </Routes>
     </>
   )
@@ -66,6 +73,11 @@ function AppRoutes() {
 function App() {
   const [particles, setParticles] = useState([])
   const lastPosition = useRef({ x: 0, y: 0 })
+
+  useEffect(() => {
+    document.documentElement.dataset.theme =
+      localStorage.getItem('campusmart-theme') || 'light'
+  }, [])
 
   function handleMouseMove(event) {
     const x = event.clientX

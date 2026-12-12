@@ -1,3 +1,4 @@
+
 from django.contrib.auth.hashers import make_password, check_password
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
@@ -10,6 +11,17 @@ class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(
         write_only=True,
         min_length=6
+    )
+
+    user_type = serializers.ChoiceField(
+        choices=User.USER_TYPE_CHOICES,
+        default='student'
+    )
+
+    study_year = serializers.ChoiceField(
+        choices=User.STUDY_YEAR_CHOICES,
+        required=False,
+        allow_null=True
     )
 
     security_answer = serializers.CharField(
@@ -27,6 +39,8 @@ class RegisterSerializer(serializers.ModelSerializer):
             'username',
             'email',
             'password',
+            'user_type',
+            'study_year',
             'security_question',
             'security_answer'
         ]
@@ -34,12 +48,14 @@ class RegisterSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         security_answer = validated_data.pop('security_answer')
         security_question = validated_data.pop('security_question')
+        user_type = validated_data.pop('user_type', 'student')
 
         return User.objects.create_user(
             username=validated_data['username'],
             email=validated_data['email'],
             password=validated_data['password'],
-            user_type='student',
+            user_type=user_type,
+            study_year=validated_data.get('study_year'),
             security_question=security_question,
             security_answer_hash=make_password(
                 security_answer.strip().casefold()
@@ -104,6 +120,21 @@ class ResetPasswordSerializer(serializers.Serializer):
         user.set_password(self.validated_data['new_password'])
         user.save(update_fields=['password'])
         return user
+
+
+class UserProfileSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = User
+        fields = [
+            'id',
+            'username',
+            'email',
+            'user_type',
+            'study_year',
+            'date_joined',
+        ]
+        read_only_fields = ['id', 'user_type', 'date_joined']
 
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):

@@ -9,7 +9,8 @@ from .serializers import (
     RegisterSerializer,
     CustomTokenObtainPairSerializer,
     ForgotPasswordQuestionSerializer,
-    ResetPasswordSerializer
+    ResetPasswordSerializer,
+    UserProfileSerializer,
 )
 
 
@@ -66,34 +67,15 @@ class MyProfileView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        user = request.user
-
-        return Response({
-            'id': user.id,
-            'username': user.username,
-            'email': user.email,
-            'user_type': user.user_type,
-            'date_joined': user.date_joined,
-        })
+        serializer = UserProfileSerializer(request.user)
+        return Response(serializer.data)
 
     def patch(self, request):
-        user = request.user
-
-        username = request.data.get('username')
-        email = request.data.get('email')
-
-        if username:
-            user.username = username
-
-        if email:
-            user.email = email
-
-        user.save()
-
-        return Response({
-            'message': 'Profile updated successfully',
-            'id': user.id,
-            'username': user.username,
-            'email': user.email,
-            'user_type': user.user_type,
-        })
+        serializer = UserProfileSerializer(
+            request.user,
+            data=request.data,
+            partial=True
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)

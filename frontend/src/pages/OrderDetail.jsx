@@ -1,30 +1,62 @@
 
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { apiFetch } from '../api'
 import '../App.css'
 import './OrderDetail.css'
 
 function OrderDetail() {
   const { id } = useParams()
+  const location = useLocation()
   const [order, setOrder] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [cancelling, setCancelling] = useState(false)
+  const [cancelError, setCancelError] = useState('')
 
   useEffect(() => {
+    let active = true
+    let hasLoaded = false
+
     async function loadOrder() {
       try {
         const data = await apiFetch(`/orders/${id}/`)
-        setOrder(data)
+        if (active) {
+          setOrder(data)
+          setError('')
+          hasLoaded = true
+        }
       } catch (err) {
-        setError(err.message)
+        if (active && !hasLoaded) setError(err.message)
       } finally {
-        setLoading(false)
+        if (active) setLoading(false)
       }
     }
 
     loadOrder()
+    const intervalId = window.setInterval(loadOrder, 30000)
+
+    return () => {
+      active = false
+      window.clearInterval(intervalId)
+    }
   }, [id])
+
+  async function handleCancelOrder() {
+    setCancelling(true)
+    setCancelError('')
+
+    try {
+      const updatedOrder = await apiFetch(`/orders/${id}/cancel/`, {
+        method: 'POST',
+      })
+      setOrder(updatedOrder)
+    } catch (err) {
+      setCancelError(err.message)
+    } finally {
+      setCancelling(false)
+    }
+  }
 
   if (loading) {
     return (
@@ -82,6 +114,12 @@ function OrderDetail() {
         </header>
 
         <section className="orderdetail-card">
+          {location.state?.justPlaced && order.status !== 'Cancelled' && (
+            <div className="order-confirmation" role="status">
+              ✓ Your order is successfully confirmed.
+            </div>
+          )}
+
           <div className="orderdetail-card-top">
             <div className="orderdetail-id-group">
               <span className="orderdetail-box-icon">📦</span>
@@ -89,6 +127,28 @@ function OrderDetail() {
                 <span className="orderdetail-small-label">ORDER ID</span>
                 <h2>#{order.id}</h2>
               </div>
+            </div>
+
+            <div className="order-tracking" aria-label="Order tracking">
+              <h3>Order tracking</h3>
+              <ol>
+                {['Pending', 'Confirmed', 'Completed'].map((status) => {
+                  const current = ['Pending', 'Confirmed', 'Completed'].indexOf(
+                    order.status
+                  )
+                  const step = ['Pending', 'Confirmed', 'Completed'].indexOf(status)
+
+                  return (
+                    <li
+                      key={status}
+                      className={step <= current ? 'tracking-complete' : ''}
+                    >
+                      <span />
+                      {status}
+                    </li>
+                  )
+                })}
+              </ol>
             </div>
 
             <span
@@ -154,6 +214,25 @@ function OrderDetail() {
               Continue Shopping →
             </Link>
           </div>
+
+          {order.status === 'Cancelled' && (
+            <p className="order-cancelled-message" role="status">
+              This order has been cancelled.
+            </p>
+          )}
+          {cancelError && (
+            <p className="order-cancel-error" role="alert">{cancelError}</p>
+          )}
+          {order.status === 'Pending' && (
+            <button
+              type="button"
+              className="order-cancel-button"
+              onClick={handleCancelOrder}
+              disabled={cancelling}
+            >
+              {cancelling ? 'Cancelling...' : 'Cancel order'}
+            </button>
+          )}
         </section>
 
         <footer className="orderdetail-footer">

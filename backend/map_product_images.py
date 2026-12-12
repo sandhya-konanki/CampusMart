@@ -83,9 +83,17 @@ if missing_ids:
 for product_id, filename in IMAGE_MAP.items():
     products[product_id].imageUrl = f"/product-images/{filename}"
 
-Listing.objects.bulk_update(products.values(), ["imageUrl"])
+category_changed = []
+for product in products.values():
+    if product.title.casefold() == "phone" and product.category == "Books":
+        product.category = "Electronics"
+        category_changed.append(product)
+
+Listing.objects.bulk_update(products.values(), ["imageUrl", "category"])
 
 print(f"Successfully mapped {len(IMAGE_MAP)} products.")
+if category_changed:
+    print(f"Corrected {len(category_changed)} product categories.")
 for product_id in sorted(products):
     item = products[product_id]
     print(item.id, "|", item.title, "|", item.imageUrl)

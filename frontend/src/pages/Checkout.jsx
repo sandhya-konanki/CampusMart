@@ -59,7 +59,7 @@ function Checkout() {
       })
 
       navigate(`/orders/${order.id}`, {
-        state: { order },
+        state: { order, justPlaced: true },
       })
     } catch (err) {
       setError(err.message)
@@ -207,14 +207,17 @@ function Checkout() {
                 </div>
 
                 <div className="checkout-field">
-                  <label htmlFor="address">Address</label>
+                  <label htmlFor="address">
+                    Address <span>*</span>
+                  </label>
 
                   <textarea
                     id="address"
                     value={address}
                     onChange={(event) => setAddress(event.target.value)}
-                    placeholder="Enter your hostel / block address"
+                    placeholder="Enter your hostel / block and room address"
                     rows="3"
+                    required
                   />
                 </div>
 

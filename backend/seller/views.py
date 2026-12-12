@@ -9,6 +9,7 @@ from .permissions import IsSeller
 from listings.models import Listing
 from orders.models import Order, OrderItem
 from orders.serializers import OrderSerializer, OrderItemSerializer
+from notifications.models import Notification
 
 
 # Seller ki tana products items matrame return chesthundi.
@@ -198,6 +199,15 @@ class SellerOrderStatusView(APIView):
 
         order_item.status = new_status
         order_item.save(update_fields=['status'])
+        Notification.objects.create(
+            user=order_item.order.buyer,
+            title='Order status updated',
+            message=(
+                f'{order_item.title} in order #{order_item.order_id} '
+                f'is now {new_status}.'
+            ),
+            link=f'/orders/{order_item.order_id}'
+        )
 
         # Recalculate overall order status from all its items.
         all_statuses = list(
@@ -384,6 +394,15 @@ class SellerOrderStatusView(APIView):
 
         order_item.status = new_status
         order_item.save(update_fields=['status'])
+        Notification.objects.create(
+            user=order_item.order.buyer,
+            title='Order status updated',
+            message=(
+                f'{order_item.title} in order #{order_item.order_id} '
+                f'is now {new_status}.'
+            ),
+            link=f'/orders/{order_item.order_id}'
+        )
 
         # Recalculate overall order status from all its items.
         all_statuses = list(

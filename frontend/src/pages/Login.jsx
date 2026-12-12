@@ -1,15 +1,17 @@
 
 import campusmartLogo from '../../campusmart-logo.png'
 import { useState, useRef } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { apiFetch, saveToken } from '../api'
+import ThemeToggle from '../components/ThemeToggle'
 import '../App.css'
 import './login.css'
 
 function Login() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  const [role, setRole] = useState('buyer')
+  const location = useLocation()
+  const [role, setRole] = useState(location.state?.role || 'buyer')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -17,6 +19,7 @@ function Login() {
 
   const lastPosition = useRef({ x: 0, y: 0 })
   const navigate = useNavigate()
+  const returnTo = location.state?.from || '/'
 
   function handleMouseMove(event) {
     const rect = event.currentTarget.getBoundingClientRect()
@@ -61,7 +64,10 @@ function Login() {
       })
 
       saveToken(data.access, data.refresh)
-      navigate('/')
+      navigate(
+        returnTo.startsWith('/seller/') && role !== 'seller' ? '/' : returnTo,
+        { replace: true }
+      )
     } catch (err) {
       setError(err.message || 'Login failed. Please try again.')
     } finally {
@@ -71,6 +77,7 @@ function Login() {
 
   return (
     <main className="campus-login-page" onMouseMove={handleMouseMove}>
+      <ThemeToggle />
       <div className="cursor-particles">
         {particles.map((particle) => (
           <span
@@ -160,9 +167,17 @@ function Login() {
           </div>
 
           <div className="campus-login-heading">
-            <p className="campus-login-eyebrow">WELCOME BACK!</p>
-            <h2>Good to see you.</h2>
-            <p>Login to continue your campus journey.</p>
+            <p className="campus-login-eyebrow">
+              {role === 'seller' ? 'SELLER ACCESS' : 'WELCOME BACK!'}
+            </p>
+            <h2>{role === 'seller' ? 'Sign in to start selling.' : 'Good to see you.'}</h2>
+            <p>
+              {location.state?.sellerSignIn
+                ? 'You are signed in as a buyer. Enter your seller account details to continue.'
+                : role === 'seller'
+                  ? 'Choose Seller below and sign in to manage your campus store.'
+                  : 'Login to continue your campus journey.'}
+            </p>
           </div>
 
           <form onSubmit={handleLogin}>

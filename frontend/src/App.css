@@ -56,3 +56,259 @@
     display: none;
   }
 }
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  background: #101914;
+  color: #e5eee7;
+}
+
+html[data-theme='dark'] body {
+  background: #101914;
+  color: #e5eee7;
+}
+
+html[data-theme='dark'] .home-navbar,
+html[data-theme='dark'] .dashboard-sidebar {
+  background: rgba(18, 35, 26, .97);
+  color: #e5eee7;
+}
+
+html[data-theme='dark'] .home-nav-links a,
+html[data-theme='dark'] .dashboard-nav a,
+html[data-theme='dark'] .dashboard-brand {
+  color: #d7e8dc;
+}
+
+html[data-theme='dark'] .home-nav-theme,
+html[data-theme='dark'] .home-nav-login {
+  border-color: #385445;
+  background: #20372a;
+  color: #e5eee7;
+}
+
+html[data-theme='dark'] .listings-page,
+html[data-theme='dark'] .account-page,
+html[data-theme='dark'] .profile-page,
+html[data-theme='dark'] .myorders-page {
+  background: #101914;
+  color: #e5eee7;
+}
+
+html[data-theme='dark'] .account-empty,
+html[data-theme='dark'] .account-product-card,
+html[data-theme='dark'] .notification-item,
+html[data-theme='dark'] .listing-product-card,
+html[data-theme='dark'] .listings-filters,
+html[data-theme='dark'] .profile-card,
+html[data-theme='dark'] .myorders-card {
+  border-color: #344a3c;
+  background: #1a2a20;
+  color: #e5eee7;
+}
+
+html[data-theme='dark'] .account-page-header h1,
+html[data-theme='dark'] .account-product-card h2,
+html[data-theme='dark'] .notification-item strong,
+html[data-theme='dark'] .listing-product-card h3,
+html[data-theme='dark'] .listings-results-heading h2 {
+  color: #d9eddf;
+}
+
+html[data-theme='dark'] .account-page-header p,
+html[data-theme='dark'] .account-product-card p,
+html[data-theme='dark'] .notification-item small,
+html[data-theme='dark'] .listings-page p {
+  color: #b2c4b8;
+}
+
+html[data-theme='dark'] .notification-item.unread {
+  background: #263d2d;
+}
+
+html[data-theme='dark'] .campus-home-page,
+html[data-theme='dark'] .listings-page,
+html[data-theme='dark'] .account-page,
+html[data-theme='dark'] .cart-page,
+html[data-theme='dark'] .checkout-page,
+html[data-theme='dark'] .listing-detail-page,
+html[data-theme='dark'] .orderdetail-page,
+html[data-theme='dark'] .profile-page,
+html[data-theme='dark'] .myorders-page,
+html[data-theme='dark'] .add-product-page,
+html[data-theme='dark'] .edit-product-page,
+html[data-theme='dark'] .my-listings-page,
+html[data-theme='dark'] .seller-dashboard-page {
+  background: #101914 !important;
+  background-image: none !important;
+  color: #e5eee7;
+}
+
+html[data-theme='dark'] .home-floating-card,
+html[data-theme='dark'] .home-benefit-card,
+html[data-theme='dark'] .cart-glass-card,
+html[data-theme='dark'] .checkout-glass-card,
+html[data-theme='dark'] .detail-main-card,
+html[data-theme='dark'] .orderdetail-card,
+html[data-theme='dark'] .add-product-card,
+html[data-theme='dark'] .edit-form-card,
+html[data-theme='dark'] .seller-tip-card,
+html[data-theme='dark'] .listing-checklist-card,
+html[data-theme='dark'] .my-listing-card,
+html[data-theme='dark'] .dashboard-panel,
+html[data-theme='dark'] .dashboard-orders-panel,
+html[data-theme='dark'] .dashboard-stat-card {
+  border-color: #344a3c;
+  background: #1a2a20 !important;
+  color: #e5eee7;
+}
+
+html[data-theme='dark'] .home-benefit-card h3,
+html[data-theme='dark'] .home-benefit-card p,
+html[data-theme='dark'] .home-hero h1,
+html[data-theme='dark'] .home-hero-description,
+html[data-theme='dark'] .listings-header h1,
+html[data-theme='dark'] .listings-header > p:last-child,
+html[data-theme='dark'] .detail-product-content h1,
+html[data-theme='dark'] .orderdetail-heading h1,
+html[data-theme='dark'] .profile-card h1,
+html[data-theme='dark'] .dashboard-main h1,
+html[data-theme='dark'] .dashboard-main h2,
+html[data-theme='dark'] .dashboard-main h3 {
+  color: #d9eddf;
+}
+
+html[data-theme='dark'] .home-benefits {
+  background: #131f18;
+  color: #e5eee7;
+}
+
+html[data-theme='dark'] .home-section-heading > span,
+html[data-theme='dark'] .home-section-heading h2,
+html[data-theme='dark'] .home-section-heading p,
+html[data-theme='dark'] .home-visual-top,
+html[data-theme='dark'] .home-visual-glass h2,
+html[data-theme='dark'] .home-visual-glass > p,
+html[data-theme='dark'] .home-visual-bottom span,
+html[data-theme='dark'] .home-floating-card strong,
+html[data-theme='dark'] .home-floating-card small {
+  color: #d9eddf;
+}
+
+html[data-theme='dark'] .home-eyebrow,
+html[data-theme='dark'] .home-secondary-btn,
+html[data-theme='dark'] .home-visual-glass,
+html[data-theme='dark'] .home-visual-icon,
+html[data-theme='dark'] .home-floating-card,
+html[data-theme='dark'] .home-benefit-icon {
+  border-color: #3a5443;
+  background: rgba(30, 48, 36, .92);
+  color: #d9eddf;
+}
+
+html[data-theme='dark'] .home-benefit-card a,
+html[data-theme='dark'] .home-benefit-card button {
+  color: #8ed3a4;
+}
+
+html[data-theme='dark'] .senior-deals-strip,
+html[data-theme='dark'] .checkout-product,
+html[data-theme='dark'] .checkout-total,
+html[data-theme='dark'] .order-tracking,
+html[data-theme='dark'] .orderdetail-info-item,
+html[data-theme='dark'] .orderdetail-address,
+html[data-theme='dark'] .orderdetail-product-row,
+html[data-theme='dark'] .dashboard-main,
+html[data-theme='dark'] .dashboard-welcome {
+  border-color: #344a3c;
+  background: #1a2a20 !important;
+  color: #e5eee7;
+}
+
+html[data-theme='dark'] .checkout-glass-card h1,
+html[data-theme='dark'] .checkout-glass-card h2,
+html[data-theme='dark'] .checkout-glass-card h3,
+html[data-theme='dark'] .checkout-glass-card label,
+html[data-theme='dark'] .order-tracking h3,
+html[data-theme='dark'] .orderdetail-info-item strong,
+html[data-theme='dark'] .orderdetail-address strong,
+html[data-theme='dark'] .orderdetail-product-name,
+html[data-theme='dark'] .orderdetail-section-heading h3,
+html[data-theme='dark'] .dashboard-main p,
+html[data-theme='dark'] .dashboard-main strong {
+  color: #d9eddf;
+}
+
+html[data-theme='dark'] .campus-login-page,
+html[data-theme='dark'] .register-page,
+html[data-theme='dark'] .forgot-page {
+  background: #101914 !important;
+  background-image: none !important;
+  color: #e5eee7;
+}
+
+html[data-theme='dark'] .campus-login-page::before,
+html[data-theme='dark'] .register-background-overlay,
+html[data-theme='dark'] .forgot-page::before {
+  background: rgba(16, 25, 20, .84);
+}
+
+html[data-theme='dark'] .campus-login-card,
+html[data-theme='dark'] .register-card,
+html[data-theme='dark'] .forgot-card {
+  border-color: #344a3c;
+  background: #1a2a20 !important;
+  color: #e5eee7;
+}
+
+html[data-theme='dark'] .campus-login-heading h2,
+html[data-theme='dark'] .campus-login-heading p,
+html[data-theme='dark'] .campus-login-intro,
+html[data-theme='dark'] .campus-login-label,
+html[data-theme='dark'] .campus-login-field label {
+  color: #d9eddf;
+}
+
+html[data-theme='dark'] .standalone-theme-toggle {
+  border: 1px solid #526a58;
+  background: #20372a;
+  color: #e5eee7;
+}
+
+.standalone-theme-toggle {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 10000;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d9e9d7;
+  border-radius: 50%;
+  background: #edf5eb;
+  color: #174b36;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+html[data-theme='dark'] .navbar-logo {
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme='dark'] .register-card h1,
+html[data-theme='dark'] .register-card h2,
+html[data-theme='dark'] .register-card label,
+html[data-theme='dark'] .register-card p,
+html[data-theme='dark'] .forgot-card h1,
+html[data-theme='dark'] .forgot-card h2,
+html[data-theme='dark'] .forgot-card label,
+html[data-theme='dark'] .forgot-card p {
+  color: #d9eddf;
+}
+
+html[data-theme='dark'] input,
+html[data-theme='dark'] textarea,
+html[data-theme='dark'] select {
+  border-color: #526a58;
+  background-color: #18271e;
+  color: #e5eee7;
+}

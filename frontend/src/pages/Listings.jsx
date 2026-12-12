@@ -1,12 +1,12 @@
 
 
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { apiFetch, getToken } from '../api'
 import '../App.css'
 import './Listings.css'
 
-const categories = [
+const defaultCategories = [
   'Books',
   'Electronics',
   'Hostel Essentials',
@@ -20,11 +20,15 @@ const hostels = [
 ]
 
 function Listings() {
+  const navigate = useNavigate()
   const [products, setProducts] = useState([])
+  const [categories, setCategories] = useState(defaultCategories)
+  const [favoriteIds, setFavoriteIds] = useState(new Set())
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
   const [search, setSearch] = useState('')
+  const [submittedSearch, setSubmittedSearch] = useState('')
   const [category, setCategory] = useState('')
   const [hostel, setHostel] = useState('')
   const [rating, setRating] = useState('')
@@ -36,91 +40,119 @@ function Listings() {
   const [totalCount, setTotalCount] = useState(0)
  const [cursor, setCursor] = useState({ x: -500, y: -500 })
   const isLoggedIn = Boolean(getToken())
-
-  async function loadProducts() {
-    try {
-      setLoading(true)
-      setError('')
-
-      const params = new URLSearchParams({
-        page: String(page),
-        page_size: '6',
-      })
-
-      if (search.trim()) params.append('search', search.trim())
-      if (category) params.append('category', category)
-      if (hostel) params.append('hostel', hostel)
-      if (rating) params.append('rating', rating)
-      if (ordering) params.append('ordering', ordering)
-
-      if (seniorDeals) {
-        params.append('isseniordeal', 'true')
-      }
-
-      const data = await apiFetch(`/listings/?${params.toString()}`)
-
-      setProducts(data.results || [])
-      setTotalPages(
-        Math.ceil((data.count || 0) / (seniorDeals ? 6 : 5))
-      )
-      setTotalCount(data.count || 0)
-    } catch (err) {
-      setError(err.message)
-      setProducts([])
-    } finally {
-      setLoading(false)
-    }
-  }
+  const [isSeniorStudent, setIsSeniorStudent] = useState(false)
+  const [eligibilityError, setEligibilityError] = useState('')
 
   useEffect(() => {
+    apiFetch('/listings/categories/')
+      .then((data) => setCategories(data.map((item) => item.name)))
+      .catch((err) => setError(err.message))
+
+    if (isLoggedIn) {
+      apiFetch('/listings/wishlist/')
+        .then((items) => setFavoriteIds(new Set(items.map((item) => item.id))))
+        .catch((err) => setError(err.message))
+    }
+  }, [isLoggedIn])
+
+  useEffect(() => {
+    let active = true
+
+    async function loadProducts() {
+      try {
+        const params = new URLSearchParams({
+          page: String(page),
+          page_size: '6',
+        })
+
+        if (submittedSearch) params.append('search', submittedSearch)
+        if (category) params.append('category', category)
+        if (hostel) params.append('hostel', hostel)
+        if (rating) params.append('rating', rating)
+        if (ordering) params.append('ordering', ordering)
+        if (seniorDeals) params.append('isseniordeal', 'true')
+
+        const data = await apiFetch(`/listings/?${params.toString()}`)
+        if (!active) return
+        setProducts(data.results || [])
+        setTotalPages(Math.ceil((data.count || 0) / 6))
+        setTotalCount(data.count || 0)
+      } catch (err) {
+        if (!active) return
+        setError(err.message)
+        setProducts([])
+      } finally {
+        if (active) setLoading(false)
+      }
+    }
+
     loadProducts()
-  }, [page, category, hostel, rating, ordering, seniorDeals])
+    return () => {
+      active = false
+    }
+  }, [page, category, hostel, rating, ordering, seniorDeals, submittedSearch])
+
+  useEffect(() => {
+    if (!isLoggedIn) return
+
+    let active = true
+
+    apiFetch('/users/profile/')
+      .then(profile => {
+        if (active) {
+          setIsSeniorStudent([3, 4].includes(Number(profile.study_year)))
+        }
+      })
+      .catch(err => {
+        if (active) setEligibilityError(err.message)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [isLoggedIn])
 
   function handleSearch(event) {
     event.preventDefault()
+    setLoading(true)
     setPage(1)
-    loadProductsForSearch()
-  }
-
-  async function loadProductsForSearch() {
-    try {
-      setLoading(true)
-      setError('')
-
-      const params = new URLSearchParams({
-        page: '1',
-        page_size: '6',
-      })
-
-      if (search.trim()) params.append('search', search.trim())
-      if (category) params.append('category', category)
-      if (hostel) params.append('hostel', hostel)
-      if (rating) params.append('rating', rating)
-      if (ordering) params.append('ordering', ordering)
-      if (seniorDeals) params.append('isseniordeal', 'true')
-
-      const data = await apiFetch(`/listings/?${params.toString()}`)
-
-      setProducts(data.results || [])
-      setTotalPages(data.total_pages || 1)
-      setTotalCount(data.count || 0)
-      setPage(1)
-    } catch (err) {
-      setError(err.message)
-      setProducts([])
-    } finally {
-      setLoading(false)
-    }
+    setSubmittedSearch(search.trim())
   }
 
   function clearFilters() {
     setSearch('')
+    setSubmittedSearch('')
     setCategory('')
     setHostel('')
     setRating('')
     setOrdering('')
     setSeniorDeals(false)
     setPage(1)
+    setLoading(true)
+  }
+
+  async function toggleFavorite(event, productId) {
+    event.preventDefault()
+    if (!isLoggedIn) {
+      navigate('/login', {
+        state: { from: '/listings' },
+      })
+      return
+    }
+    try {
+      const result = await apiFetch('/listings/wishlist/', {
+        method: 'POST',
+        body: JSON.stringify({ listing_id: productId }),
+      })
+      setFavoriteIds((current) => {
+        const next = new Set(current)
+        if (result.favorited) next.add(productId)
+        else next.delete(productId)
+        return next
+      })
+    } catch (err) {
+      setError(err.message)
+    }
   }
 
   return (
@@ -147,12 +179,18 @@ function Listings() {
         <p>Discover products shared by your campus community.</p>
       </header>
 
-      {isLoggedIn && (
+      {eligibilityError && (
+        <p className="listings-error" role="alert">
+          Could not verify Senior Deal access: {eligibilityError}
+        </p>
+      )}
+
+      {isSeniorStudent && (
         <section className="senior-deals-strip">
           <div>
             <span>⭐ EXCLUSIVE CAMPUS OFFERS</span>
             <h2>Senior-Only Deals</h2>
-            <p>Discover special deals available to logged-in users.</p>
+            <p>Available only to 3rd and 4th year students.</p>
           </div>
 
           <label className="senior-deals-toggle">
@@ -259,6 +297,15 @@ function Listings() {
           <div className="listings-grid">
             {products.map((product) => (
               <article className="listing-product-card" key={product.id}>
+                <button
+                  type="button"
+                  className="listing-favorite-button"
+                  aria-label={favoriteIds.has(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}
+                  aria-pressed={favoriteIds.has(product.id)}
+                  onClick={(event) => toggleFavorite(event, product.id)}
+                >
+                  {favoriteIds.has(product.id) ? '♥' : '♡'}
+                </button>
                 {product.imageUrl ? (
                   <img
                     src={product.imageUrl}

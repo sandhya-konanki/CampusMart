@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiFetch } from '../api'
+import ThemeToggle from '../components/ThemeToggle'
 import '../App.css'
 import './Register.css'
 import campusmartLogo from '../../campusmart-logo.png'
@@ -16,6 +17,8 @@ const securityQuestions = [
 function Register() {
   const [username, setUsername] = useState('')
   const [email, setEmail] = useState('')
+  const [userType, setUserType] = useState('student')
+  const [studyYear, setStudyYear] = useState('')
   const [password, setPassword] = useState('')
   const [securityQuestion, setSecurityQuestion] = useState('')
   const [securityAnswer, setSecurityAnswer] = useState('')
@@ -23,12 +26,19 @@ function Register() {
   const [success, setSuccess] = useState('')
   const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
+
   const navigate = useNavigate()
 
   async function handleRegister(event) {
     event.preventDefault()
     setError('')
     setSuccess('')
+
+    if (userType === 'student' && !studyYear) {
+      setError('Please select your year of study.')
+      return
+    }
+
     setLoading(true)
 
     try {
@@ -38,6 +48,8 @@ function Register() {
           username,
           email,
           password,
+          user_type: userType,
+          study_year: userType === 'student' ? Number(studyYear) : null,
           security_question: securityQuestion,
           security_answer: securityAnswer.trim(),
         }),
@@ -54,6 +66,7 @@ function Register() {
 
   return (
     <main className="register-page">
+      <ThemeToggle />
       <div className="register-background-overlay" />
 
       <div className="register-layout">
@@ -167,6 +180,54 @@ function Register() {
                   />
                 </div>
               </div>
+
+              {/* ACCOUNT TYPE */}
+              <div className="register-field">
+                <label htmlFor="register-user-type">Account Type</label>
+                <div className="register-input-wrap register-select-wrap">
+                  <span className="register-input-icon">👤</span>
+                  <select
+                    id="register-user-type"
+                    value={userType}
+                    onChange={(event) => {
+                      setUserType(event.target.value)
+                      setStudyYear('')
+                    }}
+                    required
+                  >
+                    <option value="student">Student - Buy & Explore</option>
+                    <option value="seller">Seller - Buy & Sell</option>
+                  </select>
+                </div>
+                <small className="register-hint">
+                  Sellers can also browse products, add to cart and purchase.
+                </small>
+              </div>
+
+              {/* YEAR OF STUDY - STUDENTS ONLY */}
+              {userType === 'student' && (
+                <div className="register-field">
+                  <label htmlFor="register-study-year">Year of Study</label>
+                  <div className="register-input-wrap register-select-wrap">
+                    <span className="register-input-icon">🎓</span>
+                    <select
+                      id="register-study-year"
+                      value={studyYear}
+                      onChange={(event) => setStudyYear(event.target.value)}
+                      required
+                    >
+                      <option value="">Choose your year</option>
+                      <option value="1">1st Year</option>
+                      <option value="2">2nd Year</option>
+                      <option value="3">3rd Year</option>
+                      <option value="4">4th Year</option>
+                    </select>
+                  </div>
+                  <small className="register-hint">
+                    Senior Deals are for 3rd and 4th year students.
+                  </small>
+                </div>
+              )}
 
               <div className="register-field">
                 <label htmlFor="register-password">Password</label>

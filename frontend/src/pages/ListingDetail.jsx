@@ -10,32 +10,43 @@ function ListingDetail() {
   const navigate = useNavigate()
 
   const [product, setProduct] = useState(null)
-  const [currentUserId, setCurrentUserId] = useState(null)
+  const [currentUserId] = useState(() => {
+    const token = getToken()
+    if (!token) return null
+    try {
+      const payload = JSON.parse(
+        atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))
+      )
+      return payload.user_id
+    } catch {
+      return null
+    }
+  })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [addedToCart, setAddedToCart] = useState(false)
+  const [isFavorite, setIsFavorite] = useState(false)
 
   useEffect(() => {
     const token = getToken()
-
-    if (token) {
-      try {
-        const payload = JSON.parse(
-          atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))
-        )
-        setCurrentUserId(payload.user_id)
-      } catch {
-        setCurrentUserId(null)
-      }
-    } else {
-      setCurrentUserId(null)
-    }
 
     async function fetchProduct() {
       try {
         const data = await apiFetch(`/listings/${id}/`)
         setProduct(data)
+        if (token) {
+          try {
+            await apiFetch('/listings/recently-viewed/', {
+              method: 'POST',
+              body: JSON.stringify({ listing_id: data.id }),
+            })
+            const favorites = await apiFetch('/listings/wishlist/')
+            setIsFavorite(favorites.some((item) => item.id === data.id))
+          } catch (activityError) {
+            console.error('Unable to update product activity:', activityError)
+          }
+        }
       } catch (err) {
         setError(err.message || 'Unable to load product.')
       } finally {
@@ -63,6 +74,26 @@ function ListingDetail() {
 
       setMessage('Product added to your cart successfully!')
       setAddedToCart(true)
+    } catch (err) {
+      setMessage(err.message)
+      setAddedToCart(false)
+    }
+  }
+
+  async function handleToggleFavorite() {
+    if (!getToken()) {
+      navigate('/login', {
+        state: { from: `/listing/${id}` },
+      })
+      return
+    }
+
+    try {
+      const result = await apiFetch('/listings/wishlist/', {
+        method: 'POST',
+        body: JSON.stringify({ listing_id: product.id }),
+      })
+      setIsFavorite(result.favorited)
     } catch (err) {
       setMessage(err.message)
       setAddedToCart(false)
@@ -200,6 +231,14 @@ function ListingDetail() {
 
             <div className="detail-title-row">
               <h1>{product.title}</h1>
+              <button
+                type="button"
+                className="detail-favorite-button"
+                onClick={handleToggleFavorite}
+                aria-pressed={isFavorite}
+              >
+                {isFavorite ? '♥ Saved' : '♡ Add to wishlist'}
+              </button>
               {product.isSeniorDeal && (
                 <span className="detail-senior-badge">
                   ⭐ Senior Deal

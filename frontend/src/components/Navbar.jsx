@@ -1,7 +1,8 @@
 
 import campusmartLogo from '../../campusmart-logo.png'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { getToken, logoutUser } from '../api'
+import { apiFetch, getToken, logoutUser } from '../api'
 import './Navbar.css'
 
 function getActiveRole() {
@@ -25,6 +26,45 @@ function Navbar() {
   const role = getActiveRole()
   const isLoggedIn = role !== 'visitor'
   const isSeller = role === 'seller'
+  const [unreadNotifications, setUnreadNotifications] = useState(0)
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem('campusmart-theme') === 'dark'
+  )
+
+  useEffect(() => {
+    if (!isLoggedIn) {
+      return
+    }
+
+    let active = true
+    const loadUnreadCount = async () => {
+      try {
+        const data = await apiFetch('/notifications/')
+        const notifications = data.results || data
+        if (active) {
+          setUnreadNotifications(
+            notifications.filter((notification) => !notification.is_read).length
+          )
+        }
+      } catch (error) {
+        console.error('Unable to load notification count:', error)
+      }
+    }
+
+    loadUnreadCount()
+    const intervalId = window.setInterval(loadUnreadCount, 30000)
+    return () => {
+      active = false
+      window.clearInterval(intervalId)
+    }
+  }, [isLoggedIn])
+
+  function toggleTheme() {
+    const nextTheme = darkMode ? 'light' : 'dark'
+    document.documentElement.dataset.theme = nextTheme
+    localStorage.setItem('campusmart-theme', nextTheme)
+    setDarkMode(nextTheme === 'dark')
+  }
 
   const isActive = (path) => {
     if (path === '/') return location.pathname === '/'
@@ -74,12 +114,28 @@ function Navbar() {
 
         {isLoggedIn && (
           <>
+            <Link to="/offers" className={isActive('/offers') ? 'home-nav-active' : ''}>
+              Today's Offers
+            </Link>
+
             <Link to="/my-orders" className={isActive('/my-orders') ? 'home-nav-active' : ''}>
               My Orders
             </Link>
 
             <Link to="/cart" className={isActive('/cart') ? 'home-nav-active' : ''}>
               Cart
+            </Link>
+
+            <Link to="/wishlist" className={isActive('/wishlist') ? 'home-nav-active' : ''}>
+              Wishlist
+            </Link>
+
+            <Link to="/recently-viewed" className={isActive('/recently-viewed') ? 'home-nav-active' : ''}>
+              Recent
+            </Link>
+
+            <Link to="/notifications" className={isActive('/notifications') ? 'home-nav-active' : ''}>
+              Notifications{unreadNotifications > 0 ? ` (${unreadNotifications})` : ''}
             </Link>
           </>
         )}
@@ -108,6 +164,15 @@ function Navbar() {
       </nav>
 
       <div className="home-nav-actions">
+        <button
+          className="home-nav-theme"
+          type="button"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
+          title={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
+        >
+          {darkMode ? '☀️' : '🌙'}
+        </button>
         {isLoggedIn ? (
           <>
             {isSeller && (

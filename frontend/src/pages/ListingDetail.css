@@ -170,6 +170,16 @@
   gap: 12px;
 }
 
+.detail-favorite-button {
+  flex-shrink: 0;
+  padding: 10px 13px;
+  border: 1px solid #d8e8d8;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .7);
+  color: #a63e4b;
+  font-weight: 750;
+}
+
 .detail-title-row h1 {
   color: #173b32;
   font-size: clamp(30px, 4vw, 43px);

@@ -452,6 +452,84 @@
   margin-top: 22px;
 }
 
+.order-confirmation {
+  margin-bottom: 22px;
+  padding: 14px 18px;
+  border: 1px solid rgba(77, 156, 93, 0.3);
+  border-radius: 14px;
+  background: rgba(218, 246, 220, 0.85);
+  color: #247143;
+  font-weight: 800;
+}
+
+.order-tracking {
+  margin: 22px 0;
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.order-tracking h3 {
+  margin: 0 0 16px;
+  color: #294f35;
+  font-size: 16px;
+}
+
+.order-tracking ol {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-tracking li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #71836f;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.order-tracking li span {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #9cad9d;
+  border-radius: 50%;
+}
+
+.order-tracking li.tracking-complete {
+  color: #247143;
+}
+
+.order-tracking li.tracking-complete span {
+  border-color: #247143;
+  background: #247143;
+}
+
+.order-cancel-button {
+  margin-top: 18px;
+  padding: 10px 16px;
+  border: 1px solid #d65c51;
+  border-radius: 10px;
+  background: transparent;
+  color: #b74747;
+  font-weight: 750;
+}
+
+.order-cancel-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.order-cancel-error,
+.order-cancelled-message {
+  color: #b74747;
+  font-weight: 700;
+}
+
 /* =========================================
    TOTAL AND BUTTON
 ========================================= */

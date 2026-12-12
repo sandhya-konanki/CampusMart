@@ -12,10 +12,10 @@ const PUBLIC_ENDPOINTS = new Set([
 
 // Save access and refresh tokens in cookies
 export function saveToken(access, refresh) {
-  Cookies.set('access_token', access, { expires: 1 })
+  Cookies.set('access_token', access, { expires: 1, path: '/' })
 
   if (refresh) {
-    Cookies.set('refresh_token', refresh, { expires: 7 })
+    Cookies.set('refresh_token', refresh, { expires: 7, path: '/' })
   }
 }
 
@@ -24,10 +24,28 @@ export function getToken() {
   return Cookies.get('access_token') || null
 }
 
+export function hasAuthSession() {
+  return Boolean(getToken() || Cookies.get('refresh_token'))
+}
+
+export function getActiveRole() {
+  const token = getToken()
+  if (!token) return null
+
+  try {
+    const payload = JSON.parse(
+      atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))
+    )
+    return payload.active_role === 'seller' ? 'seller' : 'buyer'
+  } catch {
+    return 'buyer'
+  }
+}
+
 // Remove both tokens during logout
 export function removeToken() {
-  Cookies.remove('access_token')
-  Cookies.remove('refresh_token')
+  Cookies.remove('access_token', { path: '/' })
+  Cookies.remove('refresh_token', { path: '/' })
 }
 
 // Refresh expired access token
@@ -114,7 +132,7 @@ export async function apiFetch(endpoint, options = {}) {
     response.status === 401 &&
     !isPublicEndpoint &&
     !endpoint.includes('/token/') &&
-    getToken()
+    Cookies.get('refresh_token')
   ) {
     const newAccessToken = await refreshAccessToken()
 

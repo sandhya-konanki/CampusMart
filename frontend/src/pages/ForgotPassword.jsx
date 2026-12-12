@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiFetch } from '../api'
+import ThemeToggle from '../components/ThemeToggle'
 import './ForgotPassword.css'
 
 function ForgotPassword() {
@@ -81,6 +82,7 @@ function ForgotPassword() {
 
   return (
     <main className="forgot-page">
+      <ThemeToggle />
       <div className="forgot-background-orb forgot-orb-one" />
       <div className="forgot-background-orb forgot-orb-two" />
 

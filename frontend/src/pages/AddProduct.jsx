@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiFetch } from '../api'
 import '../App.css'
@@ -7,6 +7,9 @@ import './AddProduct.css'
 
 function AddProduct() {
   const navigate = useNavigate()
+  const [categories, setCategories] = useState([])
+  const [newCategory, setNewCategory] = useState('')
+  const [categoryError, setCategoryError] = useState('')
 
   const [formData, setFormData] = useState({
     title: '',
@@ -16,10 +19,34 @@ function AddProduct() {
     hostel: '',
     negotiable: false,
     imageUrl: '',
+    isSpecialOffer: false,
   })
 
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    apiFetch('/listings/categories/')
+      .then((data) => setCategories(data.map((item) => item.name)))
+      .catch((err) => setCategoryError(err.message))
+  }, [])
+
+  async function handleCreateCategory() {
+    setCategoryError('')
+    try {
+      const category = await apiFetch('/listings/categories/', {
+        method: 'POST',
+        body: JSON.stringify({ name: newCategory }),
+      })
+      setCategories((current) =>
+        [...new Set([...current, category.name])].sort()
+      )
+      setFormData((current) => ({ ...current, category: category.name }))
+      setNewCategory('')
+    } catch (err) {
+      setCategoryError(err.message)
+    }
+  }
 
   function handleChange(event) {
     const { name, value, type, checked } = event.target
@@ -117,11 +144,9 @@ function AddProduct() {
                     value={formData.category}
                     onChange={handleChange}
                   >
-                    <option value="Books">Books</option>
-                    <option value="Electronics">Electronics</option>
-                    <option value="Hostel Essentials">Hostel Essentials</option>
-                    <option value="Cycles">Cycles</option>
-                    <option value="Sports">Sports</option>
+                    {categories.map((category) => (
+                      <option key={category} value={category}>{category}</option>
+                    ))}
                   </select>
                 </div>
 
@@ -139,6 +164,27 @@ function AddProduct() {
                     <option value="Fair">Fair</option>
                   </select>
                 </div>
+              </div>
+
+              <div className="form-field add-category-field">
+                <label htmlFor="new-category">Create a new category</label>
+                <div className="add-category-control">
+                  <input
+                    id="new-category"
+                    value={newCategory}
+                    maxLength={30}
+                    onChange={(event) => setNewCategory(event.target.value)}
+                    placeholder="Example: Art Supplies"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleCreateCategory}
+                    disabled={!newCategory.trim()}
+                  >
+                    Add category
+                  </button>
+                </div>
+                {categoryError && <small role="alert">{categoryError}</small>}
               </div>
 
               <div className="form-row">
@@ -224,6 +270,21 @@ function AddProduct() {
                 </span>
 
                 <span className="negotiable-icon">🤝</span>
+              </label>
+
+              <label className="negotiable-option">
+                <input
+                  type="checkbox"
+                  name="isSpecialOffer"
+                  checked={formData.isSpecialOffer}
+                  onChange={handleChange}
+                />
+                <span className="custom-check"></span>
+                <span className="negotiable-text">
+                  <strong>Feature as today's special offer</strong>
+                  <small>Make this item visible on the members-only offers page.</small>
+                </span>
+                <span className="negotiable-icon">✨</span>
               </label>
 
               {error && (

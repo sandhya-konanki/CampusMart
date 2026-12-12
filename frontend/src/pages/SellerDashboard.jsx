@@ -1,7 +1,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { apiFetch } from '../api'
+import { Link, useNavigate } from 'react-router-dom'
+import { apiFetch, hasAuthSession, logoutUser } from '../api'
 import '../App.css'
 import './SellerDashboard.css'
 
@@ -13,8 +13,36 @@ function SellerDashboard() {
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('All')
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem('campusmart-theme') === 'dark'
+  )
+  const navigate = useNavigate()
+
+  function toggleTheme() {
+    const nextTheme = darkMode ? 'light' : 'dark'
+    document.documentElement.dataset.theme = nextTheme
+    localStorage.setItem('campusmart-theme', nextTheme)
+    setDarkMode(nextTheme === 'dark')
+  }
+
+  async function handleLogout() {
+    try {
+      await logoutUser()
+      navigate('/login', { replace: true })
+    } catch (err) {
+      setError(err.message || 'Unable to log out.')
+    }
+  }
 
   async function loadDashboard(isRefresh = false) {
+    if (!hasAuthSession()) {
+      navigate('/login', {
+        replace: true,
+        state: { role: 'seller', from: '/seller/dashboard' },
+      })
+      return
+    }
+
     isRefresh ? setRefreshing(true) : setLoading(true)
     setError('')
 
@@ -31,7 +59,14 @@ function SellerDashboard() {
           : orderData?.results || []
       )
     } catch (err) {
-      setError(err.message || 'Unable to load dashboard.')
+      if (!hasAuthSession()) {
+        navigate('/login', {
+          replace: true,
+          state: { role: 'seller', from: '/seller/dashboard' },
+        })
+      } else {
+        setError(err.message || 'Unable to load dashboard.')
+      }
     } finally {
       setLoading(false)
       setRefreshing(false)
@@ -227,6 +262,7 @@ function SellerDashboard() {
           <strong>Your campus. Your marketplace.</strong>
           <small>Built for student communities.</small>
           <Link to="/">← Back to Home</Link>
+          <button type="button" onClick={handleLogout}>Log out</button>
         </div>
       </aside>
 
@@ -238,14 +274,24 @@ function SellerDashboard() {
             <p>Track your store performance and recent activity.</p>
           </div>
 
-          <button
-            className="dashboard-refresh-button"
-            onClick={() => loadDashboard(true)}
-            disabled={refreshing}
-          >
-            <span className={refreshing ? 'refresh-spinning' : ''}>↻</span>
-            {refreshing ? 'Refreshing...' : 'Refresh Data'}
-          </button>
+          <div className="dashboard-header-actions">
+            <button
+              className="home-nav-theme"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
+            >
+              {darkMode ? '☀️' : '🌙'}
+            </button>
+            <button
+              className="dashboard-refresh-button"
+              onClick={() => loadDashboard(true)}
+              disabled={refreshing}
+            >
+              <span className={refreshing ? 'refresh-spinning' : ''}>↻</span>
+              {refreshing ? 'Refreshing...' : 'Refresh Data'}
+            </button>
+          </div>
         </header>
 
         <section className="dashboard-welcome">

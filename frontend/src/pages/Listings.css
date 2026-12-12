@@ -241,12 +241,28 @@
 }
 
 .listing-product-card {
+  position: relative;
   overflow: hidden;
   border: 1px solid rgba(255,255,255,0.85);
   border-radius: 20px;
   background: rgba(255, 250, 243, 0.9);
   box-shadow: 0 10px 30px rgba(32,75,53,0.09);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.listing-favorite-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: #b74747;
+  font-size: 22px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
 }
 
 .listing-product-card:hover {

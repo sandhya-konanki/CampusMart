@@ -20,6 +20,11 @@ function Cart() {
 
       const data = await apiFetch('/cart/')
       setCartItems(data.items || [])
+      setMessage(
+        data.restricted_items_removed
+          ? `${data.restricted_items_removed} Senior Deal item(s) were removed because they are available only to 3rd and 4th year students.`
+          : ''
+      )
     } catch (err) {
       setError(err.message)
     } finally {

@@ -69,7 +69,8 @@
 
 .home-nav-login,
 .home-nav-register,
-.home-nav-sell {
+.home-nav-sell,
+.home-nav-theme {
   min-height: 42px;
   padding: 0 18px;
   display: inline-flex;
@@ -81,6 +82,18 @@
   text-decoration: none;
   cursor: pointer;
   transition: all 0.25s ease;
+}
+
+.home-nav-theme {
+  width: 42px;
+  padding: 0;
+  border: 1px solid #d9e9d7;
+  background: #edf5eb;
+  font-size: 17px;
+}
+
+.home-nav-theme:hover {
+  transform: translateY(-2px);
 }
 
 .home-nav-login {

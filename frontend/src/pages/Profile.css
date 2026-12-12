@@ -216,6 +216,86 @@
   color: #bd7048;
 }
 
+.profile-study-year-form {
+  display: grid;
+  gap: 11px;
+  margin: 0 0 28px;
+  padding: 20px;
+  border: 1px solid rgba(82, 124, 101, 0.18);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.57);
+}
+
+.profile-email-preference {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid rgba(75, 120, 75, .2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .4);
+}
+
+.profile-email-preference label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+}
+
+.profile-email-preference p {
+  color: #647d62;
+  font-size: 13px;
+}
+
+.profile-study-year-form label {
+  color: #173b32;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.profile-study-year-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(82, 124, 101, 0.25);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #173b32;
+  font: inherit;
+}
+
+.profile-study-year-form small {
+  color: #748579;
+  font-size: 11px;
+}
+
+.profile-study-year-form button {
+  justify-self: start;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #285743;
+  color: #fffaf3;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.profile-study-year-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.profile-study-year-message {
+  margin: 0;
+  color: #285743;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profile-study-year-message.error {
+  color: #a33b2f;
+}
+
 .detail-content {
   display: flex;
   flex-direction: column;

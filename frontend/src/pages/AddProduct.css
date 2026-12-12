@@ -164,6 +164,31 @@
   min-width: 0;
 }
 
+.add-category-control {
+  display: flex;
+  gap: 8px;
+}
+
+.add-category-control input {
+  flex: 1;
+  min-width: 0;
+}
+
+.add-category-control button {
+  padding: 0 13px;
+  border: 0;
+  border-radius: 10px;
+  background: #287345;
+  color: #fff;
+  font-weight: 750;
+}
+
+.add-category-control button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+
 .form-field label {
   color: #294d3e;
   font-size: 11px;

@@ -19,6 +19,13 @@ class CartDetailView(generics.RetrieveAPIView):
         cart, created = Cart.objects.get_or_create(
             user=self.request.user
         )
+        cart.restricted_items_removed = 0
+        if not self.request.user.can_access_senior_deals:
+            restricted_items = cart.items.filter(
+                listing__isSeniorDeal=True
+            )
+            cart.restricted_items_removed = restricted_items.count()
+            restricted_items.delete()
         return cart
 
 
@@ -52,6 +59,20 @@ class CartItemCreateView(APIView):
             id=listing_id,
             availability='Available'
         )
+
+        if (
+            listing.isSeniorDeal
+            and not request.user.can_access_senior_deals
+        ):
+            return Response(
+                {
+                    'error': (
+                        'Senior Deals are available only to '
+                        '3rd and 4th year students.'
+                    )
+                },
+                status=status.HTTP_403_FORBIDDEN
+            )
 
         # Prevent users from adding their own listings
         if listing.seller_id == request.user.id:
@@ -88,9 +109,14 @@ class CartItemUpdateView(generics.UpdateAPIView):
     http_method_names = ['patch', 'put', 'head', 'options']
 
     def get_queryset(self):
-        return CartItem.objects.filter(
+        queryset = CartItem.objects.filter(
             cart__user=self.request.user
         )
+        if not self.request.user.can_access_senior_deals:
+            queryset = queryset.exclude(
+                listing__isSeniorDeal=True
+            )
+        return queryset
 
 
 # 4. Remove an item from the cart

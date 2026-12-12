@@ -8,6 +8,7 @@ import './EditProduct.css'
 function EditProduct() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const [categories, setCategories] = useState([])
 
   const [formData, setFormData] = useState({
     title: '',
@@ -36,7 +37,10 @@ function EditProduct() {
           hostel: product.hostel || '',
           negotiable: product.negotiable || false,
           imageUrl: product.imageUrl || '',
+          isSpecialOffer: product.isSpecialOffer || false,
         })
+        const categoryData = await apiFetch('/listings/categories/')
+        setCategories(categoryData.map((item) => item.name))
       } catch (err) {
         setError(err.message)
       } finally {
@@ -149,11 +153,9 @@ function EditProduct() {
                     value={formData.category}
                     onChange={handleChange}
                   >
-                    <option>Books</option>
-                    <option>Electronics</option>
-                    <option>Hostel Essentials</option>
-                    <option>Cycles</option>
-                    <option>Sports</option>
+                    {categories.map((category) => (
+                      <option key={category} value={category}>{category}</option>
+                    ))}
                   </select>
                 </div>
 
@@ -236,6 +238,20 @@ function EditProduct() {
                 <span>
                   <strong>Price is negotiable</strong>
                   <small>Allow buyers to discuss the price.</small>
+                </span>
+              </label>
+
+              <label className="edit-negotiable">
+                <input
+                  type="checkbox"
+                  name="isSpecialOffer"
+                  checked={formData.isSpecialOffer}
+                  onChange={handleChange}
+                />
+                <span className="edit-custom-checkbox"></span>
+                <span>
+                  <strong>Feature as today's special offer</strong>
+                  <small>Show this item on the members-only offers page.</small>
                 </span>
               </label>
 

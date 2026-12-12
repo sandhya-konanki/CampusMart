@@ -30,9 +30,27 @@ class CartItemSerializer(serializers.ModelSerializer):
 
 
 class CartSerializer(serializers.ModelSerializer):
-    items = CartItemSerializer(many=True, read_only=True)
+    items = serializers.SerializerMethodField()
+    restricted_items_removed = serializers.SerializerMethodField()
 
     class Meta:
         model = Cart
-        fields = ['id', 'user', 'created_at', 'items']
+        fields = [
+            'id',
+            'user',
+            'created_at',
+            'items',
+            'restricted_items_removed',
+        ]
         read_only_fields = ['user', 'created_at']
+
+    def get_items(self, obj):
+        items = obj.items.select_related('listing')
+        return CartItemSerializer(
+            items,
+            many=True,
+            context=self.context
+        ).data
+
+    def get_restricted_items_removed(self, obj):
+        return getattr(obj, 'restricted_items_removed', 0)

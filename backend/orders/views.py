@@ -13,6 +13,7 @@ from .models import Order, OrderItem
 from .serializers import OrderSerializer
 
 from cart.models import Cart
+from notifications.models import Notification
 
 
 # 1. Checkout - Create an order from the user's cart
@@ -37,6 +38,12 @@ class CheckoutView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
+        if not isinstance(address, str) or not address.strip():
+            return Response(
+                {'error': 'Address is required'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
         cart = get_object_or_404(Cart, user=request.user)
         cart_items = cart.items.select_related('listing')
 
@@ -44,6 +51,20 @@ class CheckoutView(APIView):
             return Response(
                 {'error': 'Your cart is empty'},
                 status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if (
+            not request.user.can_access_senior_deals
+            and cart_items.filter(listing__isSeniorDeal=True).exists()
+        ):
+            return Response(
+                {
+                    'error': (
+                        'Senior Deals are available only to '
+                        '3rd and 4th year students.'
+                    )
+                },
+                status=status.HTTP_403_FORBIDDEN
             )
 
         total_amount = Decimal('0.00')
@@ -92,6 +113,29 @@ class CheckoutView(APIView):
                 quantity=item.quantity
             )
 
+        Notification.objects.create(
+            user=request.user,
+            title='Order placed',
+            message=(
+                f'Your order #{order.id} was placed successfully and is '
+                'waiting for seller confirmation.'
+            ),
+            link=f'/orders/{order.id}'
+        )
+        seller_ids = {
+            item.listing.seller_id
+            for item in cart_items
+        }
+        Notification.objects.bulk_create([
+            Notification(
+                user_id=seller_id,
+                title='New order received',
+                message=f'You received a new order (#{order.id}).',
+                link='/seller/orders'
+            )
+            for seller_id in seller_ids
+        ])
+
         cart_items.delete()
 
         return Response(
@@ -120,3 +164,39 @@ class OrderDetailView(generics.RetrieveAPIView):
         return Order.objects.filter(
             buyer=self.request.user
         )
+
+
+class OrderCancelView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    @transaction.atomic
+    def post(self, request, pk):
+        order = get_object_or_404(
+            Order.objects.select_for_update().filter(buyer=request.user),
+            pk=pk
+        )
+
+        if order.status != 'Pending':
+            return Response(
+                {'error': 'Only pending orders can be cancelled.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        order.items.update(status='cancelled')
+        order.status = 'Cancelled'
+        order.save(update_fields=['status'])
+        Notification.objects.bulk_create([
+            Notification(
+                user_id=seller_id,
+                title='Order cancelled',
+                message=f'Order #{order.id} was cancelled by the buyer.',
+                link='/seller/orders'
+            )
+            for seller_id in order.items.values_list(
+                'listing__seller_id',
+                flat=True
+            ).distinct()
+            if seller_id is not None
+        ])
+
+        return Response(OrderSerializer(order).data)

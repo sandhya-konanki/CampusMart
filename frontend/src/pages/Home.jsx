@@ -1,6 +1,7 @@
 
 import { useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { getActiveRole, getToken } from '../api'
 import '../App.css'
 import './Home.css'
 
@@ -42,7 +43,20 @@ function Home() {
   }
 
   function handleSell() {
-    navigate('/login')
+    const destination = '/seller/listings/new'
+
+    if (getActiveRole() === 'seller') {
+      navigate(destination)
+      return
+    }
+
+    navigate('/login', {
+      state: {
+        role: 'seller',
+        from: destination,
+        sellerSignIn: Boolean(getToken()),
+      },
+    })
   }
 
   return (
