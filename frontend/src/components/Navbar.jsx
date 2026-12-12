@@ -30,6 +30,7 @@ function Navbar() {
   const [darkMode, setDarkMode] = useState(
     () => localStorage.getItem('campusmart-theme') === 'dark'
   )
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
     if (!isLoggedIn) {
@@ -103,7 +104,16 @@ function Navbar() {
         />
       </Link>
 
-      <nav className="home-nav-links">
+      <nav
+        id="campus-mobile-nav"
+        className={`home-nav-links${mobileMenuOpen ? ' mobile-open' : ''}`}
+        aria-label="Main navigation"
+        onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest('a, button')) {
+            setMobileMenuOpen(false)
+          }
+        }}
+      >
         <Link to="/" className={isActive('/') ? 'home-nav-active' : ''}>
           Home
         </Link>
@@ -161,6 +171,28 @@ function Navbar() {
             Profile
           </Link>
         )}
+
+        <div className="home-mobile-menu-actions">
+          {isLoggedIn ? (
+            <>
+              {isSeller && (
+                <Link to="/seller/listings/new" className="home-nav-sell">
+                  + Sell Item
+                </Link>
+              )}
+              <button className="home-nav-login" onClick={handleLogout}>
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="home-nav-login">Login</Link>
+              <Link to="/register" className="home-nav-register">
+                Join Now <span>→</span>
+              </Link>
+            </>
+          )}
+        </div>
       </nav>
 
       <div className="home-nav-actions">
@@ -172,6 +204,16 @@ function Navbar() {
           title={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
         >
           {darkMode ? '☀️' : '🌙'}
+        </button>
+        <button
+          className="home-mobile-menu-toggle"
+          type="button"
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="campus-mobile-nav"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+        >
+          <span aria-hidden="true">{mobileMenuOpen ? '×' : '☰'}</span>
         </button>
         {isLoggedIn ? (
           <>
