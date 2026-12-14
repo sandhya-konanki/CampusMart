@@ -231,7 +231,7 @@
   position: relative;
   text-decoration: none;
   color: #315443;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   transition: color 0.25s ease;
 }
@@ -275,7 +275,7 @@
   padding: 0 17px;
   border-radius: 12px;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -975,7 +975,7 @@
   .home-nav-sell {
     min-height: 37px;
     padding: 0 10px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .home-hero {

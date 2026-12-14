@@ -11,7 +11,8 @@ function Checkout() {
   const [cartItems, setCartItems] = useState([])
   const [paymentMethod, setPaymentMethod] = useState('Cash')
   const [meetupPoint, setMeetupPoint] = useState('')
-  const [address, setAddress] = useState('')
+  const [meetupDate, setMeetupDate] = useState('')
+  const [meetupTime, setMeetupTime] = useState('')
   const [loading, setLoading] = useState(true)
   const [placingOrder, setPlacingOrder] = useState(false)
   const [error, setError] = useState('')
@@ -54,7 +55,8 @@ function Checkout() {
         body: JSON.stringify({
           payment_method: paymentMethod,
           meetup_point: meetupPoint,
-          address: address,
+          meetup_date: meetupDate,
+          meetup_time: meetupTime,
         }),
       })
 
@@ -197,6 +199,7 @@ function Checkout() {
                   <input
                     id="meetupPoint"
                     type="text"
+                    maxLength={200}
                     value={meetupPoint}
                     onChange={(event) => setMeetupPoint(event.target.value)}
                     placeholder="Example: College Library"
@@ -207,16 +210,29 @@ function Checkout() {
                 </div>
 
                 <div className="checkout-field">
-                  <label htmlFor="address">
-                    Address <span>*</span>
+                  <label htmlFor="meetupDate">
+                    Meetup Date <span>*</span>
                   </label>
 
-                  <textarea
-                    id="address"
-                    value={address}
-                    onChange={(event) => setAddress(event.target.value)}
-                    placeholder="Enter your hostel / block and room address"
-                    rows="3"
+                  <input
+                    id="meetupDate"
+                    type="date"
+                    value={meetupDate}
+                    onChange={(event) => setMeetupDate(event.target.value)}
+                    required
+                  />
+                </div>
+
+                <div className="checkout-field">
+                  <label htmlFor="meetupTime">
+                    Meetup Time <span>*</span>
+                  </label>
+
+                  <input
+                    id="meetupTime"
+                    type="time"
+                    value={meetupTime}
+                    onChange={(event) => setMeetupTime(event.target.value)}
                     required
                   />
                 </div>

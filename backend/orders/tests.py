@@ -45,7 +45,8 @@ class SeniorDealCheckoutTests(APITestCase):
             {
                 'payment_method': 'Cash',
                 'meetup_point': 'Library',
-                'address': 'Block A',
+                'meetup_date': '2099-01-01',
+                'meetup_time': '12:00',
             },
             format='json'
         )
@@ -56,19 +57,58 @@ class SeniorDealCheckoutTests(APITestCase):
         )
         self.assertFalse(Order.objects.exists())
 
-    def test_checkout_requires_address(self):
+    def test_checkout_requires_meetup_date(self):
         response = self.client.post(
             '/api/orders/checkout/',
             {
                 'payment_method': 'Cash',
                 'meetup_point': 'Library',
-                'address': '  ',
             },
             format='json'
         )
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertEqual(response.data['error'], 'Address is required')
+        self.assertEqual(
+            response.data['error'],
+            'A valid meetup date is required'
+        )
+        self.assertFalse(Order.objects.exists())
+
+    def test_checkout_requires_meetup_time(self):
+        response = self.client.post(
+            '/api/orders/checkout/',
+            {
+                'payment_method': 'Cash',
+                'meetup_point': 'Library',
+                'meetup_date': '2099-01-01',
+            },
+            format='json'
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(
+            response.data['error'],
+            'A valid meetup time is required'
+        )
+        self.assertFalse(Order.objects.exists())
+
+    def test_checkout_rejects_long_meetup_point(self):
+        response = self.client.post(
+            '/api/orders/checkout/',
+            {
+                'payment_method': 'Cash',
+                'meetup_point': 'L' * 201,
+                'meetup_date': '2099-01-01',
+                'meetup_time': '12:00',
+            },
+            format='json'
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(
+            response.data['error'],
+            'Meetup point cannot exceed 200 characters'
+        )
         self.assertFalse(Order.objects.exists())
 
     def test_buyer_can_cancel_pending_order(self):
@@ -77,7 +117,8 @@ class SeniorDealCheckoutTests(APITestCase):
             total_amount=Decimal('10.00'),
             payment_method='Cash',
             meetup_point='Library',
-            address='Block A',
+            meetup_date='2099-01-01',
+            meetup_time='12:00',
         )
         OrderItem.objects.create(
             order=order,
@@ -99,7 +140,8 @@ class SeniorDealCheckoutTests(APITestCase):
             total_amount=Decimal('10.00'),
             payment_method='Cash',
             meetup_point='Library',
-            address='Block A',
+            meetup_date='2099-01-01',
+            meetup_time='12:00',
             status='Confirmed',
         )
 
@@ -127,7 +169,8 @@ class SeniorDealCheckoutTests(APITestCase):
             {
                 'payment_method': 'Cash',
                 'meetup_point': 'Library',
-                'address': 'Block A, Room 12',
+                'meetup_date': '2099-01-01',
+                'meetup_time': '14:30',
             },
             format='json'
         )
@@ -135,7 +178,10 @@ class SeniorDealCheckoutTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         order = Order.objects.get(pk=response.data['id'])
         self.assertEqual(order.status, 'Pending')
-        self.assertEqual(order.address, 'Block A, Room 12')
+        self.assertEqual(str(order.meetup_date), '2099-01-01')
+        self.assertEqual(str(order.meetup_time), '14:30:00')
+        self.assertEqual(response.data['meetup_date'], '2099-01-01')
+        self.assertEqual(response.data['meetup_time'], '14:30:00')
         self.assertTrue(
             Notification.objects.filter(
                 user=self.student,

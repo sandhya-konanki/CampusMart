@@ -82,6 +82,8 @@ function SellerOrders() {
         created_at: order.created_at,
         payment_method: order.payment_method,
         meetup_point: order.meetup_point,
+        meetup_date: order.meetup_date,
+        meetup_time: order.meetup_time,
         orderStatus: order.status,
         itemAmount: Number(item.price || 0) * Number(item.quantity || 1),
       }))
@@ -483,6 +485,7 @@ function SellerOrders() {
                       <th>PRODUCT</th>
                       <th>CUSTOMER</th>
                       <th>DATE</th>
+                      <th>MEETUP</th>
                       <th>ITEM VALUE</th>
                       <th>ITEM STATUS</th>
                       <th>UPDATE STATUS</th>
@@ -511,6 +514,15 @@ function SellerOrders() {
                           <td>{getBuyerName(item)}</td>
 
                           <td>{formatDate(item.created_at)}</td>
+
+                          <td>
+                            <strong>{item.meetup_point || '—'}</strong>
+                            <small>
+                              {item.meetup_date
+                                ? `${formatDate(item.meetup_date)}${item.meetup_time ? `, ${item.meetup_time.slice(0, 5)}` : ''}`
+                                : 'Schedule not specified'}
+                            </small>
+                          </td>
 
                           <td>
                             <strong className="recent-order-amount">

@@ -175,6 +175,33 @@ function OrderDetail() {
                 <strong>{order.meetup_point}</strong>
               </div>
             </div>
+
+            <div className="orderdetail-info-item">
+              <span className="orderdetail-info-icon">📅</span>
+              <div>
+                <span className="orderdetail-small-label">MEETUP DATE</span>
+                <strong>
+                  {order.meetup_date
+                    ? new Date(`${order.meetup_date}T00:00:00`).toLocaleDateString()
+                    : 'Not specified'}
+                </strong>
+              </div>
+            </div>
+
+            <div className="orderdetail-info-item">
+              <span className="orderdetail-info-icon">🕒</span>
+              <div>
+                <span className="orderdetail-small-label">MEETUP TIME</span>
+                <strong>
+                  {order.meetup_time
+                    ? new Date(`1970-01-01T${order.meetup_time}`).toLocaleTimeString(
+                      [],
+                      { hour: 'numeric', minute: '2-digit' }
+                    )
+                    : 'Not specified'}
+                </strong>
+              </div>
+            </div>
           </div>
 
           <div className="orderdetail-products">
@@ -194,14 +221,6 @@ function OrderDetail() {
                 </span>
               </div>
             ))}
-          </div>
-
-          <div className="orderdetail-address">
-            <span className="orderdetail-info-icon">🏠</span>
-            <div>
-              <span className="orderdetail-small-label">ADDRESS</span>
-              <strong>{order.address || 'Not provided'}</strong>
-            </div>
           </div>
 
           <div className="orderdetail-card-bottom">

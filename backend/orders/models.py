@@ -35,7 +35,9 @@ class Order(models.Model):
 
     meetup_point = models.CharField(max_length=200)
 
-    address = models.TextField(blank=True)
+    meetup_date = models.DateField(null=True, blank=True)
+
+    meetup_time = models.TimeField(null=True, blank=True)
 
     status = models.CharField(
         max_length=20,

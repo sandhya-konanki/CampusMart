@@ -3,6 +3,7 @@ from decimal import Decimal
 
 from django.db import transaction
 from django.shortcuts import get_object_or_404
+from django.utils.dateparse import parse_date, parse_time
 
 from rest_framework import generics, status
 from rest_framework.views import APIView
@@ -24,7 +25,8 @@ class CheckoutView(APIView):
     def post(self, request):
         payment_method = request.data.get('payment_method')
         meetup_point = request.data.get('meetup_point')
-        address = request.data.get('address', '')
+        meetup_date_value = request.data.get('meetup_date')
+        meetup_time_value = request.data.get('meetup_time')
 
         if payment_method not in ['Cash', 'UPI']:
             return Response(
@@ -32,15 +34,37 @@ class CheckoutView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        if not meetup_point:
+        if not isinstance(meetup_point, str) or not meetup_point.strip():
             return Response(
                 {'error': 'Meetup point is required'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        if not isinstance(address, str) or not address.strip():
+        if len(meetup_point.strip()) > 200:
             return Response(
-                {'error': 'Address is required'},
+                {'error': 'Meetup point cannot exceed 200 characters'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        meetup_date = (
+            parse_date(meetup_date_value)
+            if isinstance(meetup_date_value, str)
+            else None
+        )
+        if not meetup_date:
+            return Response(
+                {'error': 'A valid meetup date is required'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        meetup_time = (
+            parse_time(meetup_time_value)
+            if isinstance(meetup_time_value, str)
+            else None
+        )
+        if not meetup_time:
+            return Response(
+                {'error': 'A valid meetup time is required'},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -100,8 +124,9 @@ class CheckoutView(APIView):
             buyer=request.user,
             total_amount=total_amount,
             payment_method=payment_method,
-            meetup_point=meetup_point,
-            address=address
+            meetup_point=meetup_point.strip(),
+            meetup_date=meetup_date,
+            meetup_time=meetup_time
         )
 
         for item in cart_items:

@@ -794,6 +794,13 @@
   vertical-align: middle;
 }
 
+.recent-orders-table td small {
+  display: block;
+  margin-top: 4px;
+  color: #839087;
+  font-size: 11px;
+}
+
 .recent-orders-table tbody tr {
   transition: background 0.2s ease;
 }
