@@ -5,7 +5,7 @@
   left: 50%;
   transform: translateX(-50%);
   width: min(94%, 1380px);
-  min-height: 76px;
+  min-height: 84px;
   padding: 10px 24px;
   display: flex;
   align-items: center;
@@ -44,7 +44,7 @@
 .home-nav-links a {
   color: #52675a;
   text-decoration: none;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 650;
   white-space: nowrap;
   transition: 0.25s ease;
@@ -77,7 +77,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 13px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 750;
   text-decoration: none;
   cursor: pointer;
@@ -132,13 +132,13 @@
   }
 
   .home-nav-links a {
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 
 @media (max-width: 800px) {
   .home-navbar {
-    min-height: 66px;
+    min-height: 72px;
     top: 10px;
     padding: 8px 12px;
   }
@@ -161,7 +161,7 @@
   .home-nav-sell {
     min-height: 38px;
     padding: 0 12px;
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 
@@ -187,7 +187,7 @@
 }
 
 .home-navbar:has(.home-nav-sell) .home-nav-links a {
-  font-size: clamp(12px, 1vw, 14px);
+  font-size: clamp(13px, 1vw, 15px);
 }
 
 .home-navbar:has(.home-nav-sell) .home-nav-actions {
@@ -205,7 +205,7 @@
 .home-navbar:has(.home-nav-sell) .home-nav-login {
   min-height: 36px;
   padding: 0 10px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 @media (max-width: 1100px) and (min-width: 801px) {
@@ -245,7 +245,7 @@
   .home-navbar:has(.home-nav-sell) .home-nav-login {
     min-height: 34px;
     padding: 0 8px;
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 /* Full width navbar override */
@@ -257,7 +257,7 @@
     transform: none;
     width: 100%;
     max-width: 100%;
-    min-height: 82px;
+    min-height: 90px;
     box-sizing: border-box;
     margin: 0;
     padding: 10px 4%;
@@ -314,9 +314,9 @@
   .home-nav-links a {
     display: flex;
     align-items: center;
-    min-height: 46px;
+    min-height: 48px;
     padding: 0 12px;
-    font-size: 15px;
+    font-size: 16px;
     border-radius: 10px;
     white-space: normal;
   }
@@ -359,9 +359,9 @@
   }
 
   .home-nav-links .home-mobile-menu-actions > * {
-    min-height: 44px;
+    min-height: 46px;
     padding: 0 12px;
     border-radius: 10px;
-    font-size: 13px;
+    font-size: 14px;
   }
 }
