@@ -5,10 +5,10 @@
 ========================================= */
 
 .campus-home-page {
-  --home-green: #174b36;
-  --home-dark: #123b2c;
-  --home-light: #dff2df;
-  --home-peach: #f4c9ad;
+  --home-green: #172b4d;
+  --home-dark: #172b4d;
+  --home-light: #eef3fb;
+  --home-peach: #dce8f8;
 
   position: relative;
   min-height: 100vh;
@@ -18,8 +18,8 @@
   background:
     linear-gradient(
       90deg,
-      rgba(235, 248, 218, 0.62) 0%,
-      rgba(255, 220, 195, 0.25) 48%,
+      rgba(238, 243, 251, 0.62) 0%,
+      rgba(238, 243, 251, 0.25) 48%,
       rgba(5, 43, 30, 0.38) 100%
     ),
     url('https://eldridge-edu.us/wp-content/uploads/2025/05/StockCake-Sunset-over-campus_1747632568.jpg');
@@ -207,7 +207,7 @@
 }
 
 .home-brand > span:last-child > span {
-  color: #d58b62;
+  color: #315b9a;
 }
 
 .home-brand-icon {
@@ -238,7 +238,7 @@
 
 .home-nav-links a:hover,
 .home-nav-links .home-nav-active {
-  color: #13834e;
+  color: #315b9a;
 }
 
 .home-nav-links a::after {
@@ -290,8 +290,8 @@
 .home-nav-register,
 .home-nav-sell {
   color: white;
-  background: #1d6846;
-  border: 1px solid #1d6846;
+  background: #315b9a;
+  border: 1px solid #315b9a;
 }
 
 .home-nav-login:hover {
@@ -367,7 +367,7 @@
 
 .home-hero h1 {
   margin: 27px 0 20px;
-  color: #16432f;
+  color: #172b4d;
   font-size: clamp(46px, 5.7vw, 76px);
   font-weight: 900;
   line-height: 1.08;
@@ -376,13 +376,13 @@
 
 .home-hero h1 span {
   display: block;
-  color: #28794d;
+  color: #315b9a;
 }
 
 .home-hero-description {
   max-width: 535px;
   margin: 0;
-  color: #365b46;
+  color: #63718a;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.9;
@@ -415,7 +415,7 @@
 
 .home-primary-btn {
   color: white;
-  background: linear-gradient(135deg, #287b50, #12472f);
+  background: linear-gradient(135deg, #315b9a, #12472f);
   box-shadow: 0 12px 25px rgba(22, 91, 53, 0.24);
 }
 
@@ -447,7 +447,7 @@
 }
 
 .home-trust-line span {
-  color: #d58b62;
+  color: #315b9a;
   font-size: 17px;
 }
 
@@ -597,7 +597,7 @@
 
 .home-floating-card small {
   margin-top: 4px;
-  color: #68806b;
+  color: #63718a;
   font-size: 9px;
 }
 
@@ -752,7 +752,7 @@
   background:
     linear-gradient(
       110deg,
-      rgba(18, 76, 48, 0.95),
+      rgba(18, 38, 68, 0.95),
       rgba(44, 112, 69, 0.88)
     );
 
@@ -794,7 +794,7 @@
   gap: 15px;
   border: none;
   border-radius: 12px;
-  background: #e7f5df;
+  background: #eef3fb;
   color: #1d5738;
   font-family: inherit;
   font-size: 12px;
@@ -1070,17 +1070,17 @@
 ========================================= */
 
 .myorders-page {
-  --orders-green: #174b36;
-  --orders-dark: #123b2c;
-  --orders-highlight: #28794d;
-  --orders-light: #dff2df;
-  --orders-peach: #f4c9ad;
+  --orders-green: #172b4d;
+  --orders-dark: #172b4d;
+  --orders-highlight: #315b9a;
+  --orders-light: #eef3fb;
+  --orders-peach: #dce8f8;
 
   background:
     linear-gradient(
       90deg,
-      rgba(235, 248, 218, 0.48) 0%,
-      rgba(255, 220, 195, 0.22) 48%,
+      rgba(238, 243, 251, 0.48) 0%,
+      rgba(238, 243, 251, 0.22) 48%,
       rgba(5, 43, 30, 0.25) 100%
     ),
     url('https://eldridge-edu.us/wp-content/uploads/2025/05/StockCake-Sunset-over-campus_1747632568.jpg')
@@ -1103,20 +1103,20 @@
 
 .myorders-heading h1,
 .myorders-section-heading h2 {
-  color: #16432f;
+  color: #172b4d;
 }
 
 .myorders-heading h1 span {
-  color: #28794d;
+  color: #315b9a;
 }
 
 .myorders-eyebrow,
 .myorders-section-eyebrow {
-  color: #28794d;
+  color: #315b9a;
 }
 
 .myorders-heading p {
-  color: #365b46;
+  color: #63718a;
 }
 
 /* ORDER COUNT */
@@ -1127,17 +1127,17 @@
 }
 
 .myorders-count strong {
-  color: #174b36;
+  color: #172b4d;
 }
 
 .myorders-count div span {
-  color: #68806b;
+  color: #63718a;
 }
 
 /* SECTION LABEL */
 
 .myorders-total-label {
-  background: rgba(244, 201, 173, 0.45);
+  background: rgba(220, 232, 248, 0.45);
   border-color: rgba(213, 139, 98, 0.3);
   color: #8c583a;
 }
@@ -1156,35 +1156,35 @@
 .myorders-card-top h3,
 .myorders-card-info strong,
 .myorders-item-row strong {
-  color: #174b36;
+  color: #172b4d;
 }
 
 .myorders-order-label,
 .myorders-items-heading,
 .myorders-card-info div span,
 .myorders-item-row small {
-  color: #68806b;
+  color: #63718a;
 }
 
 .myorders-card-info .myorders-price {
-  color: #28794d;
+  color: #315b9a;
 }
 
 /* ORDER STATUS */
 
 .myorders-status.confirmed {
-  background: rgba(223, 242, 223, 0.85);
-  color: #174b36;
+  background: rgba(238, 243, 251, 0.85);
+  color: #172b4d;
 }
 
 .myorders-status.pending {
-  background: rgba(255, 220, 195, 0.75);
+  background: rgba(238, 243, 251, 0.75);
   color: #925b36;
 }
 
 .myorders-status.completed {
-  background: rgba(223, 242, 223, 0.9);
-  color: #28794d;
+  background: rgba(238, 243, 251, 0.9);
+  color: #315b9a;
 }
 
 .myorders-status.cancelled {
@@ -1197,42 +1197,42 @@
 .myorders-card-divider,
 .myorders-items,
 .myorders-card-footer {
-  border-color: rgba(23, 75, 54, 0.15);
+  border-color: rgba(23, 43, 77, 0.15);
 }
 
 .myorders-item-row > span {
-  background: rgba(223, 242, 223, 0.65);
+  background: rgba(238, 243, 251, 0.65);
 }
 
 /* LINKS AND BUTTONS */
 
 .myorders-details-link {
-  color: #28794d;
+  color: #315b9a;
 }
 
 .myorders-details-link:hover {
-  color: #123b2c;
+  color: #172b4d;
 }
 
 .myorders-action-btn {
-  background: #174b36;
-  border-color: #174b36;
+  background: #172b4d;
+  border-color: #172b4d;
 }
 
 .myorders-action-btn:hover {
-  background: #123b2c;
-  border-color: #123b2c;
+  background: #172b4d;
+  border-color: #172b4d;
 }
 
 /* PHOTO TAG */
 
 .myorders-photo-tag {
-  background: rgba(18, 59, 44, 0.82);
+  background: rgba(18, 38, 68, 0.82);
 }
 
 .myorders-photo-dot {
-  background: #f4c9ad;
-  box-shadow: 0 0 0 4px rgba(244, 201, 173, 0.2);
+  background: #dce8f8;
+  box-shadow: 0 0 0 4px rgba(220, 232, 248, 0.2);
 }
 
 /* FLOATING PRODUCTS */
@@ -1253,25 +1253,253 @@
 
 .myorders-empty h2,
 .myorders-error h2 {
-  color: #174b36;
+  color: #172b4d;
 }
 
 .myorders-empty p,
 .myorders-error p {
-  color: #68806b;
+  color: #63718a;
 }
 
 .myorders-loader {
   border-color: rgba(40, 121, 77, 0.2);
-  border-top-color: #28794d;
+  border-top-color: #315b9a;
 }
 
 /* FOOTER */
 
 .myorders-footer {
-  color: #365b46;
+  color: #63718a;
 }
 
 .myorders-footer span {
-  color: #d58b62;
+  color: #315b9a;
+}
+
+/* Clear, content-led home page */
+.campus-home-page {
+  min-height: 100vh;
+  background: var(--brand-background);
+  color: var(--brand-ink);
+}
+
+.campus-home-page::before,
+.home-orb,
+.home-cursor-particles {
+  display: none;
+}
+
+.home-hero {
+  width: 100%;
+  min-height: 650px;
+  padding: 150px max(5vw, calc((100vw - 1160px) / 2)) 76px;
+  gap: clamp(36px, 7vw, 90px);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(18, 38, 68, 0.76) 0%,
+      rgba(18, 38, 68, 0.62) 58%,
+      rgba(18, 38, 68, 0.46) 100%
+    ),
+    url('https://eldridge-edu.us/wp-content/uploads/2025/05/StockCake-Sunset-over-campus_1747632568.jpg')
+    center / cover no-repeat;
+}
+
+.home-hero-content {
+  animation: none;
+}
+
+.home-eyebrow {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+.home-eyebrow-star,
+.home-trust-line span {
+  color: #dce8f8;
+}
+
+.home-hero h1 {
+  color: #fff;
+  font-size: clamp(36px, 4.4vw, 56px);
+  letter-spacing: -2.8px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.22);
+}
+
+.home-hero h1 span {
+  color: #dce8f8;
+}
+
+.home-hero-description,
+.home-trust-line {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.home-primary-btn {
+  background: var(--brand-primary);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.home-primary-btn:hover {
+  background: var(--brand-primary-hover);
+  box-shadow: 0 11px 22px rgba(0, 0, 0, 0.24);
+}
+
+.home-secondary-btn {
+  border-color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--brand-ink);
+  backdrop-filter: blur(8px);
+}
+
+.home-hero-visual {
+  min-height: 0;
+  animation: none;
+}
+
+.home-marketplace-preview {
+  width: min(100%, 440px);
+  padding: 30px;
+  border: 1px solid var(--brand-border);
+  border-radius: 18px;
+  background: var(--brand-surface);
+  box-shadow: 0 16px 42px rgba(29, 48, 77, 0.09);
+}
+
+.home-preview-heading {
+  padding: 2px 0 20px;
+}
+
+.home-preview-heading > span {
+  color: var(--brand-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.home-preview-heading h2 {
+  margin: 10px 0 7px;
+  color: var(--brand-ink);
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+
+.home-preview-heading p {
+  margin: 0;
+  color: #748198;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.home-preview-row {
+  min-height: 67px;
+  display: grid;
+  grid-template-columns: 35px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #edf0f5;
+  color: var(--brand-primary);
+  text-decoration: none;
+}
+
+.home-preview-row:hover strong {
+  color: var(--brand-primary);
+}
+
+.home-preview-number {
+  color: #a2adbd;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.home-preview-row strong,
+.home-preview-row small {
+  display: block;
+}
+
+.home-preview-row strong {
+  color: #243650;
+  font-size: 13px;
+}
+
+.home-preview-row small {
+  margin-top: 4px;
+  color: #818da0;
+  font-size: 11px;
+}
+
+.home-preview-browse {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  background: #eef3fb;
+  color: var(--brand-primary);
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.home-benefits {
+  background: #fff;
+}
+
+.home-section-heading > span {
+  color: var(--brand-primary);
+}
+
+.home-sell-section {
+  border: 1px solid var(--brand-border);
+  border-radius: 18px;
+  background: linear-gradient(120deg, #172b4d, #315b9a 68%, #416da9);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 42px rgba(23, 43, 77, 0.22);
+}
+
+.home-sell-content > span {
+  color: #dce8f8;
+}
+
+.home-sell-content p {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.home-sell-btn {
+  background: #fff;
+  color: var(--brand-primary);
+}
+
+.home-sell-btn:hover {
+  background: var(--brand-tint);
+}
+
+.home-sell-decoration {
+  color: #dce8f8;
+  opacity: 0.2;
+}
+
+.home-benefit-card a,
+.home-benefit-card button {
+  color: var(--brand-primary);
+}
+
+.home-footer {
+  background: #14294a;
+}
+
+@media (max-width: 760px) {
+  .home-hero {
+    width: 100%;
+    min-height: auto;
+    padding: 125px 5% 48px;
+    background-position: center;
+  }
+
+  .home-marketplace-preview {
+    padding: 24px 20px;
+  }
 }

@@ -1,13 +1,13 @@
 
 /* =========================================
    CAMPUSMART - LISTINGS PAGE
-   Premium Cream + Green + Peach Theme
+   CampusMart navy and blue theme
 ========================================= */
 
 .listings-page {
   min-height: 100vh;
   padding: 115px 7% 45px;
-  color: #173b32;
+  color: #172b4d;
   font-family: 'DM Sans', sans-serif;
   position: relative;
   isolation: isolate;
@@ -15,8 +15,8 @@
   background:
     linear-gradient(
       120deg,
-      rgba(244, 249, 240, 0.94),
-      rgba(255, 239, 221, 0.88)
+      rgba(243, 246, 251, 0.94),
+      rgba(238, 243, 251, 0.88)
     ),
     url('https://eldridge-edu.us/wp-content/uploads/2025/05/StockCake-Sunset-over-campus_1747632568.jpg')
     center/cover fixed;
@@ -31,22 +31,9 @@
   padding: 35px 15px 45px;
 }
 
-.listings-back-link {
-  display: inline-block;
-  color: #28745b;
-  text-decoration: none;
-  font-weight: 700;
-  margin-bottom: 35px;
-  transition: color 0.25s ease;
-}
-
-.listings-back-link:hover {
-  color: #e98252;
-}
-
 .listings-eyebrow,
 .senior-deals-strip span {
-  color: #38846a;
+  color: #315b9a;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -56,15 +43,15 @@
   font-family: 'Playfair Display', serif;
   font-size: clamp(38px, 5vw, 58px);
   margin: 12px 0;
-  color: #173f2e;
+  color: #172b4d;
 }
 
 .listings-header h1 span {
-  color: #38846a;
+  color: #315b9a;
 }
 
 .listings-header > p:last-child {
-  color: #64766e;
+  color: #63718a;
   font-size: 16px;
 }
 
@@ -78,25 +65,25 @@
   padding: 25px 30px;
   border: 1px solid rgba(255,255,255,0.8);
   border-radius: 22px;
-  background: rgba(255, 250, 243, 0.82);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  box-shadow: 0 12px 35px rgba(35,75,55,0.08);
+  box-shadow: 0 12px 35px rgba(23, 43, 77, 0.08);
 }
 
 .senior-deals-strip h2 {
   margin: 8px 0;
   font-size: 23px;
-  color: #204b35;
+  color: #172b4d;
 }
 
 .senior-deals-strip p {
   margin: 0;
-  color: #6b7d73;
+  color: #63718a;
 }
 
 .senior-deals-toggle {
@@ -106,13 +93,13 @@
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  color: #315844;
+  color: #172b4d;
 }
 
 .senior-deals-toggle input {
   width: 19px;
   height: 19px;
-  accent-color: #398568;
+  accent-color: #315b9a;
   cursor: pointer;
 }
 
@@ -125,11 +112,11 @@
   margin: 0 auto 35px;
   padding: 25px;
   border-radius: 22px;
-  background: rgba(255, 250, 243, 0.82);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(255,255,255,0.8);
-  box-shadow: 0 14px 35px rgba(35,75,55,0.09);
+  box-shadow: 0 14px 35px rgba(23, 43, 77, 0.09);
 }
 
 .listings-search {
@@ -142,11 +129,11 @@
 .filter-controls select {
   min-width: 0;
   padding: 13px 15px;
-  border: 1px solid #e4e8dc;
+  border: 1px solid #dce3ec;
   border-radius: 12px;
   outline: none;
   background: rgba(255,255,255,0.92);
-  color: #244c3e;
+  color: #172b4d;
   font: inherit;
   transition: all 0.25s ease;
 }
@@ -157,8 +144,8 @@
 
 .listings-search input:focus,
 .filter-controls select:focus {
-  border-color: #4b9979;
-  box-shadow: 0 0 0 3px rgba(75,153,121,0.13);
+  border-color: #315b9a;
+  box-shadow: 0 0 0 3px rgba(49, 91, 154, 0.13);
 }
 
 .listings-search button,
@@ -167,7 +154,7 @@
   border: none;
   border-radius: 12px;
   padding: 12px 22px;
-  background: linear-gradient(135deg, #287b50, #174b36);
+  background: linear-gradient(135deg, #315b9a, #172b4d);
   color: white;
   font-weight: 700;
   cursor: pointer;
@@ -176,9 +163,9 @@
 
 .listings-search button:hover,
 .listings-empty button:hover {
-  background: #e98252;
+  background: #315b9a;
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(233,130,82,0.2);
+  box-shadow: 0 8px 18px rgba(49, 91, 154, 0.2);
 }
 
 .filter-controls {
@@ -194,15 +181,15 @@
 }
 
 .filter-controls button {
-  background: #edf4e9;
-  color: #28775b;
-  border: 1px solid #dce9d8;
+  background: #eef3fb;
+  color: #315b9a;
+  border: 1px solid #dce3ec;
 }
 
 .filter-controls button:hover {
-  background: #fbe5d8;
-  color: #a85d37;
-  border-color: #f2c8ad;
+  background: #dce8f8;
+  color: #254a83;
+  border-color: #c8d7ed;
 }
 
 /* =========================================
@@ -223,11 +210,11 @@
 
 .listings-results-heading h2 {
   font-size: 25px;
-  color: #204b35;
+  color: #172b4d;
 }
 
 .listings-results-heading p {
-  color: #718078;
+  color: #63718a;
 }
 
 /* =========================================
@@ -245,8 +232,8 @@
   overflow: hidden;
   border: 1px solid rgba(255,255,255,0.85);
   border-radius: 20px;
-  background: rgba(255, 250, 243, 0.9);
-  box-shadow: 0 10px 30px rgba(32,75,53,0.09);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 30px rgba(23, 43, 77, 0.09);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -267,7 +254,7 @@
 
 .listing-product-card:hover {
   transform: translateY(-7px);
-  box-shadow: 0 18px 38px rgba(32,75,53,0.15);
+  box-shadow: 0 18px 38px rgba(23, 43, 77, 0.15);
 }
 
 .listing-product-image,
@@ -275,7 +262,7 @@
   width: 100%;
   height: 210px;
   object-fit: cover;
-  background: #e8f0e8;
+  background: #eef3fb;
 }
 
 .listing-product-placeholder {
@@ -292,14 +279,14 @@
   display: inline-block;
   padding: 6px 10px;
   border-radius: 20px;
-  background: #fff0d7;
-  color: #9a6922;
+  background: #eef3fb;
+  color: #315b9a;
   font-size: 11px;
   font-weight: 800;
 }
 
 .listing-product-category {
-  color: #398568;
+  color: #315b9a;
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
@@ -309,16 +296,16 @@
 .listing-product-content h3 {
   margin: 10px 0;
   font-size: 19px;
-  color: #244c38;
+  color: #172b4d;
 }
 
 .listing-product-content h2 {
-  color: #28775b;
+  color: #315b9a;
   margin: 10px 0;
 }
 
 .listing-product-content > p {
-  color: #728078;
+  color: #63718a;
   font-size: 14px;
 }
 
@@ -328,14 +315,14 @@
   gap: 10px;
   margin: 17px 0;
   font-size: 13px;
-  color: #536d5e;
+  color: #63718a;
 }
 
 .listing-view-button {
   display: block;
   padding: 12px;
   border-radius: 11px;
-  background: linear-gradient(135deg, #287b50, #174b36);
+  background: linear-gradient(135deg, #315b9a, #172b4d);
   color: white;
   text-align: center;
   text-decoration: none;
@@ -344,10 +331,10 @@
 }
 
 .listing-view-button:hover {
-  background: #e98252;
+  background: #315b9a;
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(233,130,82,0.2);
+  box-shadow: 0 8px 18px rgba(49, 91, 154, 0.2);
 }
 
 /* =========================================
@@ -360,10 +347,10 @@
   padding: 45px 20px;
   text-align: center;
   border-radius: 18px;
-  background: rgba(255,250,243,0.82);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(15px);
   border: 1px solid rgba(255,255,255,0.8);
-  box-shadow: 0 10px 30px rgba(32,75,53,0.07);
+  box-shadow: 0 10px 30px rgba(23, 43, 77, 0.07);
 }
 
 .listings-empty > span {
@@ -371,7 +358,7 @@
 }
 
 .listings-empty p {
-  color: #718078;
+  color: #63718a;
 }
 
 .listings-error {
@@ -394,7 +381,7 @@
   padding: 11px 18px;
   border: none;
   border-radius: 11px;
-  background: #28775b;
+  background: #315b9a;
   color: white;
   font-weight: 700;
   cursor: pointer;
@@ -402,7 +389,7 @@
 }
 
 .listings-pagination button:hover:not(:disabled) {
-  background: #e98252;
+  background: #315b9a;
   transform: translateY(-2px);
 }
 
@@ -412,7 +399,7 @@
 }
 
 .listings-pagination span {
-  color: #456455;
+  color: #315b9a;
   font-weight: 700;
 }
 
@@ -430,8 +417,8 @@
   transform: translate(-50%, -50%);
   background: radial-gradient(
     circle,
-    rgba(83, 160, 111, 0.2),
-    rgba(255, 190, 153, 0.12) 35%,
+    rgba(49, 91, 154, 0.2),
+    rgba(220, 232, 248, 0.12) 35%,
     transparent 70%
   );
   filter: blur(12px);
@@ -459,9 +446,9 @@
     background:
       linear-gradient(
         125deg,
-        rgba(190, 225, 195, 0.48),
-        rgba(222, 239, 216, 0.38),
-        rgba(255, 222, 195, 0.35)
+        rgba(243, 246, 251, 0.48),
+        rgba(238, 243, 251, 0.38),
+        rgba(220, 232, 248, 0.35)
       ),
       url('https://eldridge-edu.us/wp-content/uploads/2025/05/StockCake-Sunset-over-campus_1747632568.jpg')
       center/cover fixed;

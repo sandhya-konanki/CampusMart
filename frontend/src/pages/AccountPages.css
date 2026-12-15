@@ -2,7 +2,7 @@
   min-height: 100vh;
   padding: 125px clamp(18px, 6vw, 88px) 70px;
   background: #f7f8f3;
-  color: #1d3328;
+  color: #172b4d;
 }
 
 .account-page-header {
@@ -26,7 +26,7 @@
 }
 
 .account-page-header p {
-  color: #65756a;
+  color: #63718a;
 }
 
 .account-page-state,
@@ -42,7 +42,7 @@
   max-width: 520px;
   margin: 50px auto;
   padding: 36px;
-  border: 1px solid #e1e9dc;
+  border: 1px solid #eef3fb;
   border-radius: 22px;
   background: #fff;
   text-align: center;
@@ -53,13 +53,13 @@
 }
 
 .account-empty p {
-  color: #65756a;
+  color: #63718a;
 }
 
 .account-empty a,
 .account-product-card a,
 .account-back-link {
-  color: #28734f;
+  color: #315b9a;
   font-weight: 800;
 }
 
@@ -76,7 +76,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 16px;
-  border: 1px solid #e1e9dc;
+  border: 1px solid #eef3fb;
   border-radius: 18px;
   background: #fff;
   box-shadow: 0 10px 25px rgba(27, 62, 42, .06);
@@ -88,7 +88,7 @@
   height: 175px;
   border-radius: 12px;
   object-fit: cover;
-  background: #eaf2e6;
+  background: #eef3fb;
 }
 
 .account-product-placeholder {
@@ -104,7 +104,7 @@
 
 .account-product-card p {
   margin: 0;
-  color: #65756a;
+  color: #63718a;
 }
 
 .account-product-card > strong {
@@ -124,10 +124,10 @@
   align-items: start;
   gap: 14px;
   padding: 18px;
-  border: 1px solid #e1e9dc;
+  border: 1px solid #eef3fb;
   border-bottom: 0;
   background: #fff;
-  color: #1d3328;
+  color: #172b4d;
   text-align: left;
 }
 
@@ -136,7 +136,7 @@
 }
 
 .notification-item:nth-last-child(2) {
-  border-bottom: 1px solid #e1e9dc;
+  border-bottom: 1px solid #eef3fb;
   border-radius: 0 0 16px 16px;
 }
 

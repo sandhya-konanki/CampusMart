@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { apiFetch } from '../api'
+import ClosePageButton from '../components/ClosePageButton'
 import '../App.css'
 import './EditProduct.css'
 
@@ -97,10 +98,7 @@ function EditProduct() {
   return (
     <div className="edit-product-page">
       <div className="edit-product-container">
-
-        <Link className="edit-back-link" to={`/listing/${id}`}>
-          <span>←</span> Back to Product
-        </Link>
+        <ClosePageButton to={`/listing/${id}`} />
 
         <div className="edit-product-layout">
 

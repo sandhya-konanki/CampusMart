@@ -1,7 +1,8 @@
 
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { apiFetch } from '../api'
+import ClosePageButton from '../components/ClosePageButton'
 import '../App.css'
 import './AddProduct.css'
 
@@ -83,10 +84,7 @@ function AddProduct() {
   return (
     <main className="add-product-page">
       <div className="add-product-container">
-
-        <Link to="/listings" className="add-product-back">
-          <span>←</span> Back to Marketplace
-        </Link>
+        <ClosePageButton to="/seller/dashboard" />
 
         <div className="add-product-heading">
           <span className="add-product-eyebrow">

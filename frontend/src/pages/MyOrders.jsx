@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { apiFetch } from '../api'
+import ClosePageButton from '../components/ClosePageButton'
 import '../App.css'
 import './MyOrders.css'
 
@@ -53,12 +54,10 @@ function MyOrders() {
       <main className="myorders-page">
         {floatingProducts}
         <div className="myorders-error">
+          <ClosePageButton />
           <span>⚠️</span>
           <h2>Unable to load orders</h2>
           <p>{error}</p>
-          <Link to="/listings" className="myorders-action-btn">
-            Back to marketplace
-          </Link>
         </div>
       </main>
     )
@@ -69,11 +68,8 @@ function MyOrders() {
       {floatingProducts}
 
       <div className="myorders-container">
+        <ClosePageButton />
         <header className="myorders-header">
-          <Link to="/listings" className="myorders-back-link">
-            <span>←</span> Back to marketplace
-          </Link>
-
           <div className="myorders-hero">
             <div className="myorders-heading">
               <span className="myorders-eyebrow">

@@ -1,8 +1,16 @@
 
 :root {
+  --brand-ink: #172b4d;
+  --brand-muted: #63718a;
+  --brand-primary: #315b9a;
+  --brand-primary-hover: #254a83;
+  --brand-tint: #eef3fb;
+  --brand-border: #dce3ec;
+  --brand-background: #f3f6fb;
+  --brand-surface: #fff;
   font-family: 'DM Sans', sans-serif;
-  color: #17231f;
-  background: #fbfcfa;
+  color: var(--brand-ink);
+  background: var(--brand-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

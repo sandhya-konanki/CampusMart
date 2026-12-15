@@ -170,10 +170,6 @@ function Listings() {
       }}
     />
       <header className="listings-header">
-        <Link to="/" className="listings-back-link">
-          ← CampusMart
-        </Link>
-
         <p className="listings-eyebrow">YOUR CAMPUS MARKETPLACE</p>
         <h1>Explore <span>CampusMart.</span></h1>
         <p>Discover products shared by your campus community.</p>

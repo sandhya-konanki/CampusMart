@@ -261,7 +261,7 @@ function SellerDashboard() {
           <span className="sidebar-campus-icon">🏫</span>
           <strong>Your campus. Your marketplace.</strong>
           <small>Built for student communities.</small>
-          <Link to="/">← Back to Home</Link>
+          <Link to="/" aria-label="Go to home">⌂ Home</Link>
           <button type="button" onClick={handleLogout}>Log out</button>
         </div>
       </aside>

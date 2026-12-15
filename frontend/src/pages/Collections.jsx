@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { apiFetch, getToken } from '../api'
+import ClosePageButton from '../components/ClosePageButton'
 import './AccountPages.css'
 
 function Collections() {
@@ -29,6 +30,7 @@ function Collections() {
 
   return (
     <main className="account-page">
+      <ClosePageButton />
       <header className="account-page-header">
         <span>YOUR CAMPUSMART ACCOUNT</span>
         <h1>{isWishlist ? 'Your Wishlist' : 'Recently Viewed'}</h1>

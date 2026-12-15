@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiFetch } from '../api'
+import ClosePageButton from '../components/ClosePageButton'
 import '../App.css'
 import './Checkout.css'
 
@@ -16,6 +17,13 @@ function Checkout() {
   const [loading, setLoading] = useState(true)
   const [placingOrder, setPlacingOrder] = useState(false)
   const [error, setError] = useState('')
+
+  const date = new Date()
+  const minMeetupDate = [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, '0'),
+    String(date.getDate()).padStart(2, '0'),
+  ].join('-')
 
   useEffect(() => {
     async function loadCart() {
@@ -96,10 +104,7 @@ function Checkout() {
 
       <main className="checkout-main">
         <div className="checkout-glass-card">
-
-          <Link to="/cart" className="checkout-back-link">
-            <span>←</span> Back to cart
-          </Link>
+          <ClosePageButton to="/cart" />
 
           <div className="checkout-heading">
             <div className="checkout-heading-icon">🛒</div>
@@ -217,6 +222,7 @@ function Checkout() {
                   <input
                     id="meetupDate"
                     type="date"
+                    min={minMeetupDate}
                     value={meetupDate}
                     onChange={(event) => setMeetupDate(event.target.value)}
                     required

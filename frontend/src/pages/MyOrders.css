@@ -111,7 +111,7 @@
 
 .myorders-eyebrow,
 .myorders-section-eyebrow {
-  color: #2c9c68;
+  color: #315b9a;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -125,7 +125,7 @@
 }
 
 .myorders-heading h1 span {
-  color: #2c9c68;
+  color: #315b9a;
 }
 
 .myorders-heading p {
@@ -177,7 +177,7 @@
   border: 1px solid rgba(255,255,255,0.55);
   border-radius: 14px;
   background: rgba(255,255,255,0.9);
-  color: #285d3e;
+  color: #315b9a;
   font-size: 11px;
   font-weight: 600;
   backdrop-filter: blur(12px);
@@ -188,7 +188,7 @@
   height: 8px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #2c9c68;
+  background: #315b9a;
   box-shadow: 0 0 0 4px rgba(44,156,104,0.13);
 }
 
@@ -216,7 +216,7 @@
 }
 
 .myorders-count strong {
-  color: #285d3e;
+  color: #315b9a;
   font-size: 22px;
 }
 
@@ -298,7 +298,7 @@
 
 .myorders-card-top h3 {
   margin: 5px 0 0;
-  color: #285d3e;
+  color: #315b9a;
   font-size: 21px;
 }
 
@@ -334,7 +334,7 @@
 .myorders-card-divider {
   height: 1px;
   margin: 20px 0;
-  background: #edf1ed;
+  background: #eef3fb;
 }
 
 .myorders-card-info {
@@ -367,7 +367,7 @@
 .myorders-items {
   margin-top: 22px;
   padding-top: 18px;
-  border-top: 1px solid #edf1ed;
+  border-top: 1px solid #eef3fb;
 }
 
 .myorders-item-row {
@@ -405,7 +405,7 @@
 .myorders-card-footer {
   margin-top: 22px;
   padding-top: 17px;
-  border-top: 1px solid #edf1ed;
+  border-top: 1px solid #eef3fb;
 }
 
 .myorders-card-footer > span {
@@ -414,7 +414,7 @@
 }
 
 .myorders-details-link {
-  color: #2c9c68;
+  color: #315b9a;
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
@@ -449,7 +449,7 @@
 
 .myorders-empty h2,
 .myorders-error h2 {
-  color: #285d3e;
+  color: #315b9a;
   margin: 15px 0 8px;
 }
 
@@ -465,7 +465,7 @@
   margin-top: 15px;
   padding: 13px 22px;
   border-radius: 12px;
-  background: #2c9c68;
+  background: #315b9a;
   color: white;
   text-decoration: none;
   font-size: 13px;
@@ -483,7 +483,7 @@
   width: 35px;
   height: 35px;
   border: 3px solid #dcece0;
-  border-top-color: #2c9c68;
+  border-top-color: #315b9a;
   border-radius: 50%;
   animation: myordersSpin 0.8s linear infinite;
 }
@@ -502,7 +502,7 @@
 }
 
 .myorders-footer span {
-  color: #2c9c68;
+  color: #315b9a;
 }
 
 /* =========================================
@@ -576,4 +576,7 @@
   .myorders-hero-visual img {
     transition: none;
   }
+}
+.my-orders-container {
+  padding: 30px 32px;
 }

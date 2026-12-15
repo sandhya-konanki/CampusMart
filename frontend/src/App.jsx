@@ -1,8 +1,8 @@
 
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { useState, useRef, useEffect } from 'react'
+import { useEffect } from 'react'
 import './App.css'
-
+import CursorBubbles from './components/CursorBubbles'
 import Navbar from './components/Navbar'
 
 import Home from './pages/Home'
@@ -71,63 +71,15 @@ function AppRoutes() {
 }
 
 function App() {
-  const [particles, setParticles] = useState([])
-  const lastPosition = useRef({ x: 0, y: 0 })
-
   useEffect(() => {
     document.documentElement.dataset.theme =
       localStorage.getItem('campusmart-theme') || 'light'
   }, [])
 
-  function handleMouseMove(event) {
-    const x = event.clientX
-    const y = event.clientY
-
-    const distance = Math.hypot(
-      x - lastPosition.current.x,
-      y - lastPosition.current.y
-    )
-
-    if (distance < 15) return
-
-    lastPosition.current = { x, y }
-
-    const particle = {
-      id: `${Date.now()}-${Math.random()}`,
-      x,
-      y,
-      size: Math.random() * 6 + 4,
-      peach: Math.random() > 0.5,
-    }
-
-    setParticles((previous) => [...previous.slice(-22), particle])
-  }
-
-  function removeParticle(id) {
-    setParticles((previous) =>
-      previous.filter((particle) => particle.id !== id)
-    )
-  }
-
   return (
     <BrowserRouter>
-      <div className="app-container" onMouseMove={handleMouseMove}>
-        <div className="global-cursor-particles">
-          {particles.map((particle) => (
-            <span
-              key={particle.id}
-              className={`cursor-particle ${particle.peach ? 'peach-particle' : ''}`}
-              style={{
-                left: `${particle.x}px`,
-                top: `${particle.y}px`,
-                width: `${particle.size}px`,
-                height: `${particle.size}px`,
-              }}
-              onAnimationEnd={() => removeParticle(particle.id)}
-            />
-          ))}
-        </div>
-
+      <div className="app-container">
+        <CursorBubbles />
         <AppRoutes />
       </div>
     </BrowserRouter>

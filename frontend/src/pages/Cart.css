@@ -68,7 +68,7 @@
 }
 
 .cart-back-link:hover {
-  color: #173e28;
+  color: #172b4d;
   transform: translateX(-4px);
 }
 
@@ -173,7 +173,7 @@
 
 .cart-product-info h3 {
   margin: 0 0 6px;
-  color: #294b34;
+  color: #172b4d;
   font-size: 16px;
   overflow-wrap: anywhere;
 }
@@ -231,7 +231,7 @@
 }
 
 .cart-product-total strong {
-  color: #294b34;
+  color: #172b4d;
   font-size: 17px;
 }
 
@@ -277,7 +277,7 @@
   padding: 17px 0;
   margin-top: 12px;
   border-top: 1px solid rgba(89, 125, 91, 0.18);
-  color: #294b34;
+  color: #172b4d;
   font-weight: 700;
 }
 
@@ -356,7 +356,7 @@
 }
 
 .cart-empty h3 {
-  color: #294b34;
+  color: #172b4d;
   font-family: 'Playfair Display', serif;
   font-size: 25px;
 }
@@ -373,7 +373,7 @@
   align-items: center;
   gap: 7px;
   margin-top: 28px;
-  color: #829183;
+  color: #63718a;
   font-size: 12px;
 }
 
@@ -451,7 +451,7 @@
   border-radius: 25px;
   background: rgba(255, 255, 255, 0.85);
   text-align: center;
-  color: #315c3b;
+  color: #315b9a;
   backdrop-filter: blur(15px);
 }
 
@@ -478,7 +478,7 @@
 }
 
 .cart-error h2 {
-  color: #294b34;
+  color: #172b4d;
 }
 
 .cart-error p {
@@ -576,9 +576,9 @@
 .cart-glass-card {
   background: linear-gradient(
     125deg,
-    rgba(211, 239, 211, 0.92) 0%,
-    rgba(244, 239, 218, 0.90) 48%,
-    rgba(255, 221, 199, 0.92) 100%
+    rgba(238, 243, 251, 0.92) 0%,
+    rgba(243, 246, 251, 0.90) 48%,
+    rgba(238, 243, 251, 0.92) 100%
   ) !important;
 
   border: 1px solid rgba(255, 255, 255, 0.85) !important;

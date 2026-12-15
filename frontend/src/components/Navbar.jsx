@@ -26,6 +26,7 @@ function Navbar() {
   const role = getActiveRole()
   const isLoggedIn = role !== 'visitor'
   const isSeller = role === 'seller'
+
   const [unreadNotifications, setUnreadNotifications] = useState(0)
   const [darkMode, setDarkMode] = useState(
     () => localStorage.getItem('campusmart-theme') === 'dark'
@@ -33,16 +34,16 @@ function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
-    if (!isLoggedIn) {
-      return
-    }
+    if (!isLoggedIn) return
 
     let active = true
+
     const loadUnreadCount = async () => {
       try {
         const data = await apiFetch('/notifications/')
         const notifications = data.results || data
-        if (active) {
+
+        if (active && Array.isArray(notifications)) {
           setUnreadNotifications(
             notifications.filter((notification) => !notification.is_read).length
           )
@@ -54,11 +55,16 @@ function Navbar() {
 
     loadUnreadCount()
     const intervalId = window.setInterval(loadUnreadCount, 30000)
+
     return () => {
       active = false
       window.clearInterval(intervalId)
     }
   }, [isLoggedIn])
+
+  useEffect(() => {
+    setMobileMenuOpen(false)
+  }, [location.pathname])
 
   function toggleTheme() {
     const nextTheme = darkMode ? 'light' : 'dark'
@@ -69,18 +75,22 @@ function Navbar() {
 
   const isActive = (path) => {
     if (path === '/') return location.pathname === '/'
+
     if (path === '/listings') {
       return location.pathname === '/listings' ||
         location.pathname.startsWith('/listing/')
     }
+
     if (path === '/my-orders') {
       return location.pathname === '/my-orders' ||
         location.pathname.startsWith('/orders/')
     }
+
     if (path === '/cart') {
       return location.pathname === '/cart' ||
         location.pathname === '/checkout'
     }
+
     return location.pathname === path
   }
 
@@ -94,8 +104,11 @@ function Navbar() {
     }
   }
 
+  const linkClass = (path) =>
+    isActive(path) ? 'home-nav-active' : ''
+
   return (
-    <header className="home-navbar">
+    <header className={`home-navbar ${isSeller ? 'seller-navbar' : ''}`}>
       <Link to="/" className="home-brand">
         <img
           src={campusmartLogo}
@@ -109,67 +122,75 @@ function Navbar() {
         className={`home-nav-links${mobileMenuOpen ? ' mobile-open' : ''}`}
         aria-label="Main navigation"
         onClick={(event) => {
-          if (event.target instanceof Element && event.target.closest('a, button')) {
+          if (
+            event.target instanceof Element &&
+            event.target.closest('a')
+          ) {
             setMobileMenuOpen(false)
           }
         }}
       >
-        <Link to="/" className={isActive('/') ? 'home-nav-active' : ''}>
-          Home
-        </Link>
-
-        <Link to="/listings" className={isActive('/listings') ? 'home-nav-active' : ''}>
-          Explore
-        </Link>
-
-        {isLoggedIn && (
+        {isSeller ? (
           <>
-            <Link to="/offers" className={isActive('/offers') ? 'home-nav-active' : ''}>
-              Today's Offers
+            <Link to="/seller/dashboard" className={linkClass('/seller/dashboard')}>
+              Dashboard
             </Link>
 
-            <Link to="/my-orders" className={isActive('/my-orders') ? 'home-nav-active' : ''}>
-              My Orders
-            </Link>
-
-            <Link to="/cart" className={isActive('/cart') ? 'home-nav-active' : ''}>
-              Cart
-            </Link>
-
-            <Link to="/wishlist" className={isActive('/wishlist') ? 'home-nav-active' : ''}>
-              Wishlist
-            </Link>
-
-            <Link to="/recently-viewed" className={isActive('/recently-viewed') ? 'home-nav-active' : ''}>
-              Recent
-            </Link>
-
-            <Link to="/notifications" className={isActive('/notifications') ? 'home-nav-active' : ''}>
-              Notifications{unreadNotifications > 0 ? ` (${unreadNotifications})` : ''}
-            </Link>
-          </>
-        )}
-
-        {isSeller && (
-          <>
-            <Link to="/seller/dashboard" className={isActive('/seller/dashboard') ? 'home-nav-active' : ''}>
-              Seller Dashboard
-            </Link>
-
-            <Link to="/seller/listings" className={isActive('/seller/listings') ? 'home-nav-active' : ''}>
+            <Link to="/seller/listings" className={linkClass('/seller/listings')}>
               My Listings
             </Link>
 
-            <Link to="/seller/orders" className={isActive('/seller/orders') ? 'home-nav-active' : ''}>
+            <Link to="/seller/orders" className={linkClass('/seller/orders')}>
               Seller Orders
             </Link>
-          </>
-        )}
 
-        {isLoggedIn && (
-          <Link to="/profile" className={isActive('/profile') ? 'home-nav-active' : ''}>
-            Profile
-          </Link>
+            <Link to="/listings" className={linkClass('/listings')}>
+              Explore
+            </Link>
+
+            <Link to="/my-orders" className={linkClass('/my-orders')}>
+              My Orders
+            </Link>
+
+            <details className="home-nav-more">
+            <summary>
+  More <span className="more-icon">•••</span>
+</summary>
+              <div className="home-nav-dropdown">
+                <Link to="/offers">Today's Offers</Link>
+                <Link to="/cart">Cart</Link>
+                <Link to="/wishlist">Wishlist</Link>
+                <Link to="/recently-viewed">Recently Viewed</Link>
+                <Link to="/notifications">
+                  Notifications
+                  {unreadNotifications > 0
+                    ? ` (${unreadNotifications})`
+                    : ''}
+                </Link>
+                <Link to="/profile">Profile</Link>
+                <Link to="/">Home</Link>
+              </div>
+            </details>
+          </>
+        ) : (
+          <>
+            <Link to="/" className={linkClass('/')}>Home</Link>
+            <Link to="/listings" className={linkClass('/listings')}>Explore</Link>
+
+            {isLoggedIn && (
+              <>
+                <Link to="/offers" className={linkClass('/offers')}>Today's Offers</Link>
+                <Link to="/my-orders" className={linkClass('/my-orders')}>My Orders</Link>
+                <Link to="/cart" className={linkClass('/cart')}>Cart</Link>
+                <Link to="/wishlist" className={linkClass('/wishlist')}>Wishlist</Link>
+                <Link to="/recently-viewed" className={linkClass('/recently-viewed')}>Recent</Link>
+                <Link to="/notifications" className={linkClass('/notifications')}>
+                  Notifications{unreadNotifications > 0 ? ` (${unreadNotifications})` : ''}
+                </Link>
+                <Link to="/profile" className={linkClass('/profile')}>Profile</Link>
+              </>
+            )}
+          </>
         )}
 
         <div className="home-mobile-menu-actions">
@@ -188,7 +209,7 @@ function Navbar() {
             <>
               <Link to="/login" className="home-nav-login">Login</Link>
               <Link to="/register" className="home-nav-register">
-                Join Now <span>→</span>
+                Join Now →
               </Link>
             </>
           )}
@@ -201,20 +222,21 @@ function Navbar() {
           type="button"
           onClick={toggleTheme}
           aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
-          title={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
         >
           {darkMode ? '☀️' : '🌙'}
         </button>
+
         <button
           className="home-mobile-menu-toggle"
           type="button"
-          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileMenuOpen}
           aria-controls="campus-mobile-nav"
           onClick={() => setMobileMenuOpen((open) => !open)}
         >
-          <span aria-hidden="true">{mobileMenuOpen ? '×' : '☰'}</span>
+          {mobileMenuOpen ? '×' : '☰'}
         </button>
+
         {isLoggedIn ? (
           <>
             {isSeller && (
@@ -234,7 +256,7 @@ function Navbar() {
           <>
             <Link to="/login" className="home-nav-login">Login</Link>
             <Link to="/register" className="home-nav-register">
-              Join Now <span>→</span>
+              Join Now →
             </Link>
           </>
         )}

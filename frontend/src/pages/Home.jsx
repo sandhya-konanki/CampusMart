@@ -1,5 +1,4 @@
 
-import { useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getActiveRole, getToken } from '../api'
 import '../App.css'
@@ -7,40 +6,6 @@ import './Home.css'
 
 function Home() {
   const navigate = useNavigate()
-
-  const [particles, setParticles] = useState([])
-  const lastPosition = useRef({ x: 0, y: 0 })
-
-  function handleMouseMove(event) {
-    const rect = event.currentTarget.getBoundingClientRect()
-    const x = event.clientX - rect.left
-    const y = event.clientY - rect.top
-
-    const distance = Math.hypot(
-      x - lastPosition.current.x,
-      y - lastPosition.current.y
-    )
-
-    if (distance < 15) return
-
-    lastPosition.current = { x, y }
-
-    const particle = {
-      id: `${Date.now()}-${Math.random()}`,
-      x,
-      y,
-      size: Math.random() * 6 + 4,
-      peach: Math.random() > 0.5,
-    }
-
-    setParticles((previous) => [...previous.slice(-22), particle])
-  }
-
-  function removeParticle(id) {
-    setParticles((previous) =>
-      previous.filter((particle) => particle.id !== id)
-    )
-  }
 
   function handleSell() {
     const destination = '/seller/listings/new'
@@ -60,31 +25,7 @@ function Home() {
   }
 
   return (
-    <main className="campus-home-page" onMouseMove={handleMouseMove}>
-      {/* CURSOR PARTICLES */}
-      <div className="home-cursor-particles">
-        {particles.map((particle) => (
-          <span
-            key={particle.id}
-            className={`home-cursor-particle ${
-              particle.peach ? 'peach-particle' : ''
-            }`}
-            style={{
-              left: `${particle.x}px`,
-              top: `${particle.y}px`,
-              width: `${particle.size}px`,
-              height: `${particle.size}px`,
-            }}
-            onAnimationEnd={() => removeParticle(particle.id)}
-          />
-        ))}
-      </div>
-
-      {/* FLOATING BACKGROUND ORBS */}
-      <div className="home-orb home-orb-one" />
-      <div className="home-orb home-orb-two" />
-      <div className="home-orb home-orb-three" />
-
+    <main className="campus-home-page">
       {/* HERO SECTION */}
       <section className="home-hero">
         <div className="home-hero-content">
@@ -127,45 +68,30 @@ function Home() {
         </div>
 
         <div className="home-hero-visual">
-          <div className="home-visual-glass">
-            <div className="home-visual-top">
-              <span className="home-visual-dot" />
-              CAMPUSMART COMMUNITY
+          <div className="home-marketplace-preview">
+            <div className="home-preview-heading">
+              <span>MADE FOR CAMPUS LIFE</span>
+              <h2>Find your next favourite.</h2>
+              <p>Useful things, passed from one student to another.</p>
             </div>
-
-            <div className="home-visual-icon">🎓</div>
-
-            <h2>One campus.</h2>
-            <h2 className="home-visual-highlight">
-              Endless possibilities.
-            </h2>
-
-            <p>
-              Your college community is closer
-              than you think.
-            </p>
-
-            <div className="home-visual-bottom">
-              <span>BUY</span>
-              <span>SELL</span>
-              <span>CONNECT</span>
-            </div>
-          </div>
-
-          <div className="home-floating-card home-floating-card-one">
-            <span>📚</span>
-            <div>
-              <strong>Find great deals</strong>
-              <small>Discover student essentials</small>
-            </div>
-          </div>
-
-          <div className="home-floating-card home-floating-card-two">
-            <span>✨</span>
-            <div>
-              <strong>Give items a new home</strong>
-              <small>Sell within your campus</small>
-            </div>
+            <Link to="/listings" className="home-preview-row">
+              <span className="home-preview-number">01</span>
+              <span><strong>Books & study</strong><small>Course essentials and more</small></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link to="/listings" className="home-preview-row">
+              <span className="home-preview-number">02</span>
+              <span><strong>Tech & gadgets</strong><small>Find useful gear nearby</small></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link to="/listings" className="home-preview-row">
+              <span className="home-preview-number">03</span>
+              <span><strong>Everyday campus</strong><small>Good finds, fair prices</small></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link to="/listings" className="home-preview-browse">
+              Browse the marketplace <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { apiFetch } from '../api'
+import ClosePageButton from '../components/ClosePageButton'
 import '../App.css'
 import './OrderDetail.css'
 
@@ -76,12 +77,10 @@ function OrderDetail() {
       <main className="orderdetail-page">
         <div className="orderdetail-overlay" />
         <div className="orderdetail-state-card">
+          <ClosePageButton to="/my-orders" />
           <span className="orderdetail-state-icon">!</span>
           <h2>Unable to load order</h2>
           <p>{error || 'Order not found.'}</p>
-          <Link to="/my-orders" className="orderdetail-primary-btn">
-            Back to My Orders →
-          </Link>
         </div>
       </main>
     )
@@ -101,11 +100,8 @@ function OrderDetail() {
       </div>
 
       <div className="orderdetail-container">
+        <ClosePageButton to="/my-orders" />
         <header className="orderdetail-header">
-          <Link to="/my-orders" className="orderdetail-back-link">
-            <span>←</span> Back to My Orders
-          </Link>
-
           <div className="orderdetail-heading">
   <h1>
     Order <span>Details.</span>
@@ -116,7 +112,11 @@ function OrderDetail() {
         <section className="orderdetail-card">
           {location.state?.justPlaced && order.status !== 'Cancelled' && (
             <div className="order-confirmation" role="status">
-              ✓ Your order is successfully confirmed.
+              <span className="order-confirmation-icon" aria-hidden="true">✓</span>
+              <div>
+                <h2>Order placed successfully!</h2>
+                <p>Your order is waiting for seller confirmation.</p>
+              </div>
             </div>
           )}
 

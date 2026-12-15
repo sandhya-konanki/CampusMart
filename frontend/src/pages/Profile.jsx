@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiFetch, logoutUser } from '../api'
 import ThemeToggle from '../components/ThemeToggle'
+import ClosePageButton from '../components/ClosePageButton'
 import './Profile.css'
 
 function Profile() {
@@ -131,10 +132,7 @@ function Profile() {
       </div>
 
       <main className="profile-container">
-
-        <Link to="/" className="profile-back-link">
-          ← Back to Marketplace
-        </Link>
+        <ClosePageButton />
 
         <section className="profile-card">
 

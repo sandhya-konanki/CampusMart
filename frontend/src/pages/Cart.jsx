@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiFetch } from '../api'
+import ClosePageButton from '../components/ClosePageButton'
 import '../App.css'
 import './Cart.css'
 
@@ -103,12 +104,12 @@ function Cart() {
           <span>🎧</span>
         </div>
         <div className="cart-glass-card cart-error">
+          <ClosePageButton />
           <h2>Unable to load cart</h2>
           <p>{error}</p>
           <button className="cart-primary-btn" onClick={loadCart}>
             Try Again
           </button>
-          <Link to="/listings">← Back to marketplace</Link>
         </div>
       </div>
     )
@@ -129,10 +130,7 @@ function Cart() {
 
       <main className="cart-main">
         <div className="cart-glass-card">
-
-          <Link to="/listings" className="cart-back-link">
-            <span>←</span> Back to marketplace
-          </Link>
+          <ClosePageButton />
 
           <div className="cart-heading">
             <div className="cart-heading-icon">🛒</div>

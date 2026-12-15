@@ -1,8 +1,6 @@
-
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiFetch } from '../api'
-import ThemeToggle from '../components/ThemeToggle'
 import '../App.css'
 import './Register.css'
 import campusmartLogo from '../../campusmart-logo.png'
@@ -18,7 +16,6 @@ function Register() {
   const [username, setUsername] = useState('')
   const [email, setEmail] = useState('')
   const [userType, setUserType] = useState('student')
-  const [studyYear, setStudyYear] = useState('')
   const [password, setPassword] = useState('')
   const [securityQuestion, setSecurityQuestion] = useState('')
   const [securityAnswer, setSecurityAnswer] = useState('')
@@ -26,19 +23,12 @@ function Register() {
   const [success, setSuccess] = useState('')
   const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
-
   const navigate = useNavigate()
 
   async function handleRegister(event) {
     event.preventDefault()
     setError('')
     setSuccess('')
-
-    if (userType === 'student' && !studyYear) {
-      setError('Please select your year of study.')
-      return
-    }
-
     setLoading(true)
 
     try {
@@ -49,7 +39,6 @@ function Register() {
           email,
           password,
           user_type: userType,
-          study_year: userType === 'student' ? Number(studyYear) : null,
           security_question: securityQuestion,
           security_answer: securityAnswer.trim(),
         }),
@@ -66,93 +55,29 @@ function Register() {
 
   return (
     <main className="register-page">
-      <ThemeToggle />
-      <div className="register-background-overlay" />
-
       <div className="register-layout">
-        {/* LEFT BRANDING SECTION */}
-        <section className="register-intro">
-          <Link to="/" className="register-brand">
-            <img
-              src={campusmartLogo}
-              alt="CampusMart"
-              className="register-brand-image"
-            />
-          </Link>
-
-          <div className="register-intro-content">
-            <span className="register-eyebrow">
-              YOUR CAMPUS. YOUR MARKETPLACE.
-            </span>
-
-            <h1>
-              Be part of your
-              <br />
-              <span>campus story.</span>
-            </h1>
-
-            <p className="register-description">
-              Discover great deals, connect with students,
-              and give your unused items a new home.
-              Your campus marketplace starts here.
-            </p>
-
-            <div className="register-highlights">
-              <div className="register-highlight">
-                <span className="highlight-icon">✦</span>
-                <div>
-                  <strong>Great Deals</strong>
-                  <p>Find amazing products at student-friendly prices.</p>
-                </div>
-              </div>
-
-              <div className="register-highlight">
-                <span className="highlight-icon">⌂</span>
-                <div>
-                  <strong>Campus Community</strong>
-                  <p>Buy and sell with people from your campus.</p>
-                </div>
-              </div>
-
-              <div className="register-highlight">
-                <span className="highlight-icon">♡</span>
-                <div>
-                  <strong>Simple & Convenient</strong>
-                  <p>Make campus shopping easier and smarter.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <p className="register-footer">
-            Made for students. Built for campus life.
-          </p>
-        </section>
-
-        {/* RIGHT REGISTRATION CARD */}
-        <section className="register-form-section">
+        <section className="register-form-section" aria-label="Create a CampusMart account">
           <div className="register-card">
-            <div className="register-card-top">
-              <img
-                src={campusmartLogo}
-                alt="CampusMart"
-                className="register-card-logo-image"
-              />
-              <span className="register-card-label">
-                JOIN THE COMMUNITY
-              </span>
-            </div>
+            <header className="register-card-top">
+              <Link to="/" className="register-logo-link" aria-label="CampusMart home">
+                <img
+                  src={campusmartLogo}
+                  alt="CampusMart"
+                  className="register-card-logo-image"
+                />
+              </Link>
+              <span className="register-card-label">CREATE YOUR ACCOUNT</span>
+            </header>
 
-            <h2>Create your account</h2>
+            <h1 className="register-title">Join your campus marketplace</h1>
             <p className="register-subtitle">
-              Your campus marketplace is just one step away.
+              Set up your account to discover and share campus finds.
             </p>
 
             <form onSubmit={handleRegister} className="register-form">
               <div className="register-field">
                 <label htmlFor="register-username">Username</label>
                 <div className="register-input-wrap">
-                  <span className="register-input-icon">♙</span>
                   <input
                     id="register-username"
                     type="text"
@@ -168,7 +93,6 @@ function Register() {
               <div className="register-field">
                 <label htmlFor="register-email">Email address</label>
                 <div className="register-input-wrap">
-                  <span className="register-input-icon">✉</span>
                   <input
                     id="register-email"
                     type="email"
@@ -181,18 +105,13 @@ function Register() {
                 </div>
               </div>
 
-              {/* ACCOUNT TYPE */}
               <div className="register-field">
-                <label htmlFor="register-user-type">Account Type</label>
+                <label htmlFor="register-user-type">Account type</label>
                 <div className="register-input-wrap register-select-wrap">
-                  <span className="register-input-icon">👤</span>
                   <select
                     id="register-user-type"
                     value={userType}
-                    onChange={(event) => {
-                      setUserType(event.target.value)
-                      setStudyYear('')
-                    }}
+                    onChange={(event) => setUserType(event.target.value)}
                     required
                   >
                     <option value="student">Student - Buy & Explore</option>
@@ -200,39 +119,13 @@ function Register() {
                   </select>
                 </div>
                 <small className="register-hint">
-                  Sellers can also browse products, add to cart and purchase.
+                  Sellers can also browse products and make purchases.
                 </small>
               </div>
-
-              {/* YEAR OF STUDY - STUDENTS ONLY */}
-              {userType === 'student' && (
-                <div className="register-field">
-                  <label htmlFor="register-study-year">Year of Study</label>
-                  <div className="register-input-wrap register-select-wrap">
-                    <span className="register-input-icon">🎓</span>
-                    <select
-                      id="register-study-year"
-                      value={studyYear}
-                      onChange={(event) => setStudyYear(event.target.value)}
-                      required
-                    >
-                      <option value="">Choose your year</option>
-                      <option value="1">1st Year</option>
-                      <option value="2">2nd Year</option>
-                      <option value="3">3rd Year</option>
-                      <option value="4">4th Year</option>
-                    </select>
-                  </div>
-                  <small className="register-hint">
-                    Senior Deals are for 3rd and 4th year students.
-                  </small>
-                </div>
-              )}
 
               <div className="register-field">
                 <label htmlFor="register-password">Password</label>
                 <div className="register-input-wrap">
-                  <span className="register-input-icon">♙</span>
                   <input
                     id="register-password"
                     type={showPassword ? 'text' : 'password'}
@@ -243,27 +136,21 @@ function Register() {
                     autoComplete="new-password"
                     required
                   />
-
                   <button
                     type="button"
                     className="register-eye-button"
-                    onClick={() => setShowPassword(!showPassword)}
+                    onClick={() => setShowPassword((shown) => !shown)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
-                    {showPassword ? '◉' : '⊘'}
+                    {showPassword ? 'Hide' : 'Show'}
                   </button>
                 </div>
-                <small className="register-hint">
-                  Use at least 6 characters.
-                </small>
+                <small className="register-hint">Use at least 6 characters.</small>
               </div>
 
               <div className="register-field">
-                <label htmlFor="register-security-question">
-                  Security Question
-                </label>
+                <label htmlFor="register-security-question">Security question</label>
                 <div className="register-input-wrap register-select-wrap">
-                  <span className="register-input-icon">🛡️</span>
                   <select
                     id="register-security-question"
                     value={securityQuestion}
@@ -281,11 +168,8 @@ function Register() {
               </div>
 
               <div className="register-field">
-                <label htmlFor="register-security-answer">
-                  Your Answer
-                </label>
+                <label htmlFor="register-security-answer">Your answer</label>
                 <div className="register-input-wrap">
-                  <span className="register-input-icon">🔐</span>
                   <input
                     id="register-security-answer"
                     type="text"
@@ -298,7 +182,7 @@ function Register() {
                   />
                 </div>
                 <small className="register-hint">
-                  Remember this answer for account recovery.
+                  Keep this answer for account recovery.
                 </small>
               </div>
 
@@ -307,7 +191,6 @@ function Register() {
                   {error}
                 </p>
               )}
-
               {success && (
                 <p className="register-message register-success" role="status">
                   {success}
@@ -319,19 +202,14 @@ function Register() {
                 className="register-submit"
                 disabled={loading}
               >
-                {loading ? 'Creating account...' : 'Create Account'}
-                {!loading && <span>→</span>}
+                {loading && <span className="register-spinner" aria-hidden="true" />}
+                {loading ? 'Creating account...' : 'Create account'}
               </button>
             </form>
 
-            <div className="register-login-link">
-              Already have an account?
-              <Link to="/login"> Sign in</Link>
-            </div>
-
-            <div className="register-card-bottom">
-              <span>✦</span> A better marketplace for campus life
-            </div>
+            <p className="register-login-link">
+              Already have an account? <Link to="/login">Sign in</Link>
+            </p>
           </div>
         </section>
       </div>

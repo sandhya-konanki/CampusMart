@@ -1,0 +1,78 @@
+
+.cm-bubble {
+  position: fixed;
+  z-index: 99999;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: cm-bubble-float 1.2s ease-out forwards;
+  mix-blend-mode: screen;
+}
+
+.cm-bubble.green {
+  background: radial-gradient(
+    circle at 30% 25%,
+    #ffffff 0%,
+    #8fffc0 15%,
+    #16a36b 55%,
+    #064d35 100%
+  );
+  box-shadow:
+    0 0 5px #b5ffd6,
+    0 0 12px #22c878,
+    0 0 25px #16a36b,
+    0 0 38px rgba(22, 163, 107, 0.65);
+}
+
+.cm-bubble.orange {
+  background: radial-gradient(
+    circle at 30% 25%,
+    #ffffff 0%,
+    #ffe2a8 15%,
+    #ff9b42 55%,
+    #e65b18 100%
+  );
+  box-shadow:
+    0 0 5px #fff0ce,
+    0 0 12px #ffad55,
+    0 0 25px #ff812e,
+    0 0 38px rgba(255, 129, 46, 0.65);
+}
+
+@keyframes cm-bubble-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+    filter: brightness(1);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+    filter: brightness(1.8);
+  }
+
+  55% {
+    opacity: 0.9;
+    transform: translate(
+      calc(-50% + 10px),
+      calc(-50% - 35px)
+    ) scale(1);
+    filter: brightness(1.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% - 12px),
+      calc(-50% - 75px)
+    ) scale(0.4);
+    filter: brightness(1);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cm-bubble {
+    display: none;
+  }
+}

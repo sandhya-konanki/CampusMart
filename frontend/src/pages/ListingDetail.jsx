@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { apiFetch, getToken } from '../api'
+import ClosePageButton from '../components/ClosePageButton'
 import '../App.css'
 import './ListingDetail.css'
 
@@ -165,12 +166,10 @@ function ListingDetail() {
       <main className="listing-detail-page">
         {floatingProducts}
         <div className="detail-error-card">
+          <ClosePageButton to="/listings" />
           <span>⚠️</span>
           <h2>Product unavailable</h2>
           <p>{error}</p>
-          <Link to="/listings" className="detail-back-button">
-            ← Back to marketplace
-          </Link>
         </div>
       </main>
     )
@@ -181,11 +180,9 @@ function ListingDetail() {
       <main className="listing-detail-page">
         {floatingProducts}
         <div className="detail-error-card">
+          <ClosePageButton to="/listings" />
           <span>🔍</span>
           <h2>Product not found</h2>
-          <Link to="/listings" className="detail-back-button">
-            Explore products
-          </Link>
         </div>
       </main>
     )
@@ -200,9 +197,7 @@ function ListingDetail() {
       {floatingProducts}
 
       <div className="detail-page-container">
-        <Link to="/listings" className="detail-back-link">
-          <span>←</span> Back to marketplace
-        </Link>
+      <ClosePageButton to="/listings" />
 
         <div className="detail-main-card">
           <div className="detail-product-visual">

@@ -7,9 +7,9 @@
   min-height: 100vh;
   position: relative;
   overflow: hidden;
-  padding: 55px 24px;
+  padding: 126px 24px 55px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   font-family: 'DM Sans', 'Manrope', sans-serif;
   background:
@@ -277,7 +277,7 @@
 }
 
 .checkout-section-heading h2 {
-  color: #294f35;
+  color: #172b4d;
   font-size: 18px;
   font-weight: 800;
   margin: 0;
@@ -318,7 +318,7 @@
   justify-content: center;
   flex-shrink: 0;
   border-radius: 13px;
-  background: linear-gradient(135deg, #e5f3e4, #fff0e4);
+  background: linear-gradient(135deg, #e5f3e4, #eef3fb);
   font-size: 21px;
 }
 
@@ -359,7 +359,7 @@
   margin-top: 22px;
   padding: 20px;
   border-radius: 16px;
-  background: linear-gradient(110deg, #e9f5e8, #fff0e4);
+  background: linear-gradient(110deg, #e9f5e8, #eef3fb);
 }
 
 .checkout-total span {
@@ -556,7 +556,7 @@
   gap: 12px;
   border: none;
   border-radius: 15px;
-  background: linear-gradient(115deg, #287345, #4c9a61);
+  background: linear-gradient(115deg, #315b9a, #4c9a61);
   color: #ffffff;
   font-family: inherit;
   font-size: 15px;
@@ -611,7 +611,7 @@
   margin-top: 28px;
   padding-top: 20px;
   border-top: 1px solid #e8eee5;
-  color: #829183;
+  color: #63718a;
   font-size: 12px;
   text-align: center;
 }
@@ -635,7 +635,7 @@
 }
 
 .checkout-loading h2 {
-  color: #315c3b;
+  color: #315b9a;
   font-size: 18px;
   margin-top: 20px;
 }
@@ -662,7 +662,7 @@
 
 @media (max-width: 900px) {
   .checkout-page {
-    padding: 35px 20px;
+    padding: 126px 20px 35px;
   }
 
   .checkout-glass-card {
@@ -695,7 +695,7 @@
 
 @media (max-width: 650px) {
   .checkout-page {
-    padding: 22px 12px;
+    padding: 118px 12px 22px;
     background-attachment: scroll;
   }
 
@@ -928,9 +928,9 @@
 .checkout-glass-card {
   background: linear-gradient(
     125deg,
-    rgba(211, 239, 211, 0.92) 0%,
-    rgba(244, 239, 218, 0.90) 48%,
-    rgba(255, 221, 199, 0.92) 100%
+    rgba(238, 243, 251, 0.92) 0%,
+    rgba(243, 246, 251, 0.90) 48%,
+    rgba(238, 243, 251, 0.92) 100%
   ) !important;
 
   border: 1px solid rgba(255, 255, 255, 0.85) !important;
