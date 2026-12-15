@@ -1,39 +1,40 @@
+
 .campus-login-page {
   --login-ink: var(--brand-ink);
   --login-muted: var(--brand-muted);
   --login-accent: var(--brand-primary);
+
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 32px 18px;
+  padding: 24px 16px;
+
   background:
     linear-gradient(135deg, rgba(18, 38, 68, 0.76), rgba(35, 67, 112, 0.62)),
     url('https://eldridge-edu.us/wp-content/uploads/2025/05/StockCake-Sunset-over-campus_1747632568.jpg')
     center / cover fixed;
+
   font-family: 'DM Sans', sans-serif;
 }
 
 .campus-login-card {
-  width: min(100%, 660px);
-  padding: 30px 54px 28px;
+  width: min(100%, 440px);
+  padding: 22px 30px 20px;
   border: 1px solid var(--brand-border);
-  border-radius: 28px;
+  border-radius: 22px;
   background: var(--brand-surface);
-  box-shadow: 0 18px 55px rgba(28, 48, 80, 0.12);
+  box-shadow: 0 18px 55px rgba(28, 48, 80, 0.16);
 }
 
 .login-card-top {
   text-align: center;
-}
-
-.login-card-top {
-  margin-bottom: 28px;
+  margin-bottom: 17px;
 }
 
 .campus-login-logo-image {
   display: block;
-  width: 198px;
-  height: 55px;
+  width: 165px;
+  height: 43px;
   margin: 0 auto;
   object-fit: contain;
 }
@@ -41,26 +42,26 @@
 .campus-login-roles {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin: 0 0 16px;
+  gap: 10px;
+  margin: 0 0 13px;
   padding: 0;
   border: 0;
 }
 
 .campus-login-roles legend {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   color: var(--login-ink);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .campus-role-btn {
-  min-height: 60px;
+  min-height: 44px;
   border: 1px solid var(--brand-border);
-  border-radius: 14px;
+  border-radius: 11px;
   background: #fff;
   color: #53627a;
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 700;
   transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
@@ -77,27 +78,27 @@
 }
 
 .campus-login-field {
-  margin-bottom: 14px;
+  margin-bottom: 11px;
 }
 
 .campus-login-field label {
   display: block;
-  margin-bottom: 9px;
+  margin-bottom: 6px;
   color: var(--login-ink);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .campus-login-field input {
   width: 100%;
-  height: 62px;
-  padding: 0 19px;
+  height: 46px;
+  padding: 0 13px;
   border: 1px solid var(--brand-border);
-  border-radius: 14px;
+  border-radius: 10px;
   outline: none;
   background: var(--brand-surface);
   color: var(--login-ink);
-  font-size: 16px;
+  font-size: 14px;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -120,39 +121,39 @@
 }
 
 .campus-password-wrap input {
-  padding-right: 78px;
+  padding-right: 68px;
 }
 
 .campus-password-toggle {
   position: absolute;
   top: 50%;
-  right: 17px;
+  right: 13px;
   transform: translateY(-50%);
   padding: 4px;
   border: 0;
   background: transparent;
   color: var(--login-accent);
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .campus-field-error {
-  margin: 6px 0 0;
+  margin: 5px 0 0;
   color: #b42332;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
 .campus-login-forgot {
   display: flex;
   justify-content: flex-end;
-  margin: 0 0 17px;
+  margin: 0 0 13px;
 }
 
 .campus-login-forgot a,
 .campus-login-register a {
   color: var(--login-accent);
-  font-size: 17px;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -164,28 +165,28 @@
 }
 
 .campus-login-error {
-  margin: 0 0 13px;
-  padding: 10px 12px;
+  margin: 0 0 10px;
+  padding: 9px 11px;
   border: 1px solid #f1c6ca;
   border-radius: 8px;
   background: #fff3f3;
   color: #a8202b;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
 .campus-login-submit {
   width: 100%;
-  min-height: 66px;
+  min-height: 47px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--login-accent);
   color: #fff;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 750;
   box-shadow: 0 5px 12px rgba(49, 91, 154, 0.18);
   transition: background 0.18s ease, transform 0.18s ease;
@@ -211,37 +212,30 @@
 }
 
 @keyframes campus-login-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .campus-login-register {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   color: var(--login-muted);
-  font-size: 16px;
+  font-size: 13px;
   text-align: center;
 }
 
 @media (max-width: 480px) {
+  .campus-login-page {
+    padding: 18px 14px;
+  }
+
   .campus-login-card {
-    padding: 28px 22px 24px;
-    border-radius: 16px;
+    padding: 21px 19px 19px;
+    border-radius: 17px;
   }
 
   .campus-login-roles {
-    gap: 10px;
-  }
-
-  .campus-role-btn {
-    min-height: 54px;
-    font-size: 16px;
-  }
-
-  .campus-login-field input {
-    height: 56px;
-  }
-
-  .campus-login-submit {
-    min-height: 58px;
+    gap: 9px;
   }
 }
 
@@ -252,4 +246,12 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+.campus-login-card {
+  width: min(100%, 480px);
+  padding: 25px 36px 23px;
+  border: 1px solid var(--brand-border);
+  border-radius: 22px;
+  background: var(--brand-surface);
+  box-shadow: 0 18px 55px rgba(28, 48, 80, 0.16);
 }
